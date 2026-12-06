@@ -10,6 +10,14 @@
 
   <body>
     <h1>Register Page</h1>
+
+    <form method="POST" action="">
+      {{ form.hidden_tag() }}
+      {{ form.username }}
+      {{ form.password }}
+      {{  form.submit }}
+    </form>
+
     <a href="{{url_for('login')}}">Already have an account? Login here!</a>
     <a href="{{url_for('home')}}">Return to the homepage.</a>
   </body>
