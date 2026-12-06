@@ -1,0 +1,13 @@
+# Secrets & local database
+.env
+*.db
+instance/
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# PyCharm
+.idea/
