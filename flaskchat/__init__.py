@@ -27,9 +27,11 @@ def create_app():
     login_manager.init_app(app)
     login_manager.login_view = 'auth.login'
 
-    # Imported inside the factory so the blueprint can import the extensions
+    # Imported inside the factory so the blueprints can import the extensions
     # and models above without creating a circular import.
-    from .routes import auth
+    from .auth import auth
+    from .main import main
     app.register_blueprint(auth)
+    app.register_blueprint(main)
 
     return app

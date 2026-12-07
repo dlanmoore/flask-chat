@@ -9,11 +9,6 @@ from .forms import LoginForm, RegisterForm
 auth = Blueprint('auth', __name__)
 
 
-@auth.route('/')
-def home():
-    return render_template('home.html')
-
-
 @auth.route('/login', methods=['GET', 'POST'])
 def login():
     form = LoginForm()
@@ -23,22 +18,16 @@ def login():
         if user:
             if bcrypt.check_password_hash(user.password, form.password.data):
                 login_user(user)
-                return redirect(url_for('auth.dashboard'))
+                return redirect(url_for('main.dashboard'))
 
     return render_template('login.html', form=form)
 
 
-@auth.route('/dashboard', methods=['GET', 'POST'])
-@login_required
-def dashboard():
-    return render_template('dashboard.html')
-
-
-@auth.route('/logout', methods=['POST'])
+@auth.route('/logout', methods=['GET', 'POST'])
 @login_required
 def logout():
     logout_user()
-    return redirect(url_for('auth.home'))
+    return redirect(url_for('main.home'))
 
 
 @auth.route('/register', methods=['GET', 'POST'])
