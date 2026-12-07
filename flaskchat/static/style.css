@@ -83,3 +83,32 @@ input[type="submit"]:hover {
   background: var(--accent);
   border-color: var(--accent);
 }
+
+.messages {
+  list-style: none;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  max-height: 55vh;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+}
+
+.message {
+  margin: 0 0 0.9rem;
+}
+
+.message:last-child {
+  margin-bottom: 0;
+}
+
+.message-meta {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+.message-content {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

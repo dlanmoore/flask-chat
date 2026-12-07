@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Chat{% endblock %}
+
+{% block content %}
+<h1>Chat</h1>
+
+<ul class="messages" id="messages">
+  {% for message in messages %}
+  <li class="message">
+    <span class="message-meta">{{ message.user.username }} &middot; {{ message.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+    <span class="message-content">{{ message.content }}</span>
+  </li>
+  {% endfor %}
+</ul>
+
+<form id="chat-form" autocomplete="off">
+  <input id="message-input" name="content" type="text" placeholder="Message" maxlength="2000" required>
+  <input type="submit" value="Send">
+</form>
+
+<p>
+  <a href="{{ url_for('main.dashboard') }}">Back to dashboard.</a>
+  <a href="{{ url_for('auth.logout') }}">Logout.</a>
+</p>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+<script>
+  const socket = io();
+  const messages = document.getElementById('messages');
+  const form = document.getElementById('chat-form');
+  const input = document.getElementById('message-input');
+
+  messages.scrollTop = messages.scrollHeight;
+
+  socket.on('message', (message) => {
+    const item = document.createElement('li');
+    item.className = 'message';
+
+    const meta = document.createElement('span');
+    meta.className = 'message-meta';
+    meta.textContent = `${message.username} · ${message.created_at}`;
+
+    const content = document.createElement('span');
+    content.className = 'message-content';
+    content.textContent = message.content;
+
+    item.append(meta, content);
+    messages.append(item);
+    messages.scrollTop = messages.scrollHeight;
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const content = input.value.trim();
+    if (!content) {
+      return;
+    }
+
+    socket.emit('send_message', { content });
+    input.value = '';
+    input.focus();
+  });
+</script>
+{% endblock %}

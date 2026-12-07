@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from flask_login import UserMixin
 
 from .extensions import db, login_manager
@@ -20,3 +22,21 @@ class User(db.Model, UserMixin):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(20), unique=True, nullable=False)
     password = db.Column(db.String(256), nullable=False)
+
+
+class Message(db.Model):
+    """
+    Represents a chat message sent by a user.
+
+    Attributes:
+        id (int): Primary key identifier for the message.
+        user_id (int): ID of the user who sent the message.
+        content (str): Text of the message.
+        created_at (datetime): When the message was sent.
+    """
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    content = db.Column(db.Text, nullable=False)
+    created_at = db.Column(db.DateTime, nullable=False, default=datetime.now)
+
+    user = db.relationship('User', backref=db.backref('messages', lazy=True))
