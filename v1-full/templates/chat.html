@@ -3,7 +3,10 @@
 {% block title %}Room {{ room }} · Chat{% endblock %}
 
 {% block content %}
-<h1>Room {{ room }}</h1>
+<header class="page-header">
+  <h1>Room {{ room }}</h1>
+  <p class="page-tagline">Messages update in real time.</p>
+</header>
 
 <nav class="room-switcher" aria-label="Switch room">
   {% for r in rooms %}

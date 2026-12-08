@@ -13,8 +13,9 @@
    05. Rooms
    06. Forms
    07. Chat
-   08. Responsive
-   09. Motion preferences
+   08. Home
+   09. Responsive
+   10. Motion preferences
    ================================================================== */
 
 
@@ -125,12 +126,21 @@ body::before {
   color: var(--ink);
 }
 
+body.home,
+body.auth {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.page-main {
+  width: 100%;
+}
+
 
 /* 03. Typography --------------------------------------------------- */
 h1 {
-  position: relative;
   margin: 0 0 var(--space-5);
-  padding-bottom: var(--space-3);
 
   color: var(--ink);
   font-size: var(--text-h1);
@@ -139,21 +149,25 @@ h1 {
   letter-spacing: -0.015em;
 }
 
-/* Short blue underline — the quiet Wii U menu cue. */
-h1::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 2.25rem;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--blue-500);
-}
-
 p {
   margin: var(--space-5) 0 0;
   color: var(--ink);
+}
+
+.page-header {
+  margin: 0 0 var(--space-5);
+}
+
+.page-header h1 {
+  margin-bottom: var(--space-2);
+}
+
+.page-tagline {
+  max-width: 32rem;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.6;
 }
 
 
@@ -168,9 +182,6 @@ a {
 
 a:hover {
   color: var(--blue-700);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1.5px;
 }
 
 a:focus-visible {
@@ -178,20 +189,8 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
-/* Standalone links on the home, login and register pages. */
-body > a {
-  display: inline-block;
-  margin: var(--space-1) 0;
-}
-
 
 /* 05. Rooms -------------------------------------------------------- */
-.page-intro {
-  margin: 0 0 var(--space-5);
-  color: var(--ink-soft);
-  font-size: 0.95rem;
-}
-
 .room-list {
   display: flex;
   flex-direction: column;
@@ -503,7 +502,66 @@ input[type="submit"]:focus-visible {
 }
 
 
-/* 08. Responsive --------------------------------------------------- */
+/* 08. Home --------------------------------------------------------- */
+body.home h1 {
+  max-width: 34rem;
+  font-size: clamp(1.65rem, 1.3rem + 1.2vw, 2.1rem);
+}
+
+.home-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 26rem;
+  margin: 0;
+}
+
+.home-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.home-action::after {
+  content: "\203A";
+  color: var(--ink-soft);
+  font-size: 1.15rem;
+  line-height: 1;
+  transition:
+    color var(--transition),
+    transform var(--transition);
+}
+
+.home-action:hover {
+  background: var(--blue-050);
+  border-color: var(--blue-500);
+  box-shadow: 0 4px 12px -8px rgba(17, 39, 56, 0.35);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.home-action:hover::after {
+  color: var(--blue-600);
+  transform: translateX(2px);
+}
+
+
+/* 09. Responsive --------------------------------------------------- */
 @media (max-width: 600px) {
   body {
     padding: 2.5rem 1.1rem 3rem;
@@ -524,18 +582,24 @@ input[type="submit"]:focus-visible {
 }
 
 
-/* 09. Motion preferences ------------------------------------------- */
+/* 10. Motion preferences ------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   a,
   input,
   input[type="submit"],
   .room-row,
   .room-badge,
-  .room-switcher a {
+  .room-switcher a,
+  .home-action,
+  .home-action::after {
     transition: none;
   }
 
   input[type="submit"]:active {
+    transform: none;
+  }
+
+  .home-action:hover::after {
     transform: none;
   }
 }

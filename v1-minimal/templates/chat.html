@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Chat{% endblock %}
+
+{% block content %}
+<ul id="messages">
+  {% for message in messages %}
+  <li>
+    <strong>{{ message.user.username }}</strong>
+    <small>{{ message.created_at.strftime("%Y-%m-%d %H:%M") }}</small>
+    <p>{{ message.content }}</p>
+  </li>
+  {% endfor %}
+</ul>
+
+<form id="chat-form" autocomplete="off">
+  <input
+    id="message-input"
+    name="content"
+    type="text"
+    maxlength="2000"
+    placeholder="Message"
+    required
+  >
+  <button type="submit">Send</button>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+<script>
+  const socket = io();
+  const messages = document.getElementById("messages");
+  const form = document.getElementById("chat-form");
+  const input = document.getElementById("message-input");
+
+  messages.scrollTop = messages.scrollHeight;
+
+  socket.on("message", (message) => {
+    const item = document.createElement("li");
+
+    const author = document.createElement("strong");
+    author.textContent = message.username;
+
+    const time = document.createElement("small");
+    time.textContent = message.created_at;
+
+    const content = document.createElement("p");
+    content.textContent = message.content;
+
+    item.append(author, time, content);
+    messages.append(item);
+    messages.scrollTop = messages.scrollHeight;
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const content = input.value.trim();
+    if (!content) {
+      return;
+    }
+
+    socket.emit("send_message", { content });
+    input.value = "";
+    input.focus();
+  });
+</script>
+{% endblock %}

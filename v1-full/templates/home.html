@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Real Time Chat Application</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+
+  <body class="home">
+    <main class="page-main">
+      <header class="page-header">
+        <h1>Real Time Chat Application</h1>
+        <p class="page-tagline">Built with Flask</p>
+      </header>
+
+      <nav class="home-actions" aria-label="Account access">
+        <a class="home-action" href="{{url_for('auth.login')}}">Login Page</a>
+        <a class="home-action" href="{{url_for('auth.register')}}">Register Page</a>
+      </nav>
+    </main>
+  </body>
+
+</html>

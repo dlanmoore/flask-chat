@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<h2>Register</h2>
+
+<form method="post" action="">
+  {{ form.hidden_tag() }}
+
+  <p>
+    {{ form.username.label }}<br>
+    {{ form.username }}
+  </p>
+  {% for error in form.username.errors %}
+  <p>{{ error }}</p>
+  {% endfor %}
+
+  <p>
+    {{ form.password.label }}<br>
+    {{ form.password }}
+  </p>
+  <p>Password must be at least 8 characters.</p>
+  {% for error in form.password.errors %}
+  <p>{{ error }}</p>
+  {% endfor %}
+
+  <p>{{ form.submit() }}</p>
+</form>
+
+<p><a href="{{ url_for('login') }}">Already have an account? Log in</a></p>
+{% endblock %}
