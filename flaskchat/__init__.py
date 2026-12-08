@@ -3,11 +3,30 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from flask import Flask
+from sqlalchemy import inspect, text
 
 from .extensions import db, bcrypt, login_manager, socketio
 
 # Project root (the folder that contains app.py, templates and instance).
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+def _ensure_message_room_column():
+    """Add the room column to databases created before rooms existed."""
+    inspector = inspect(db.engine)
+
+    if 'message' not in inspector.get_table_names():
+        return
+
+    columns = {column['name'] for column in inspector.get_columns('message')}
+    if 'room' in columns:
+        return
+
+    # Existing messages belong to the first room.
+    with db.engine.begin() as connection:
+        connection.execute(
+            text('ALTER TABLE message ADD COLUMN room INTEGER NOT NULL DEFAULT 1')
+        )
 
 
 def create_app():
@@ -38,5 +57,6 @@ def create_app():
 
     with app.app_context():
         db.create_all()
+        _ensure_message_room_column()
 
     return app

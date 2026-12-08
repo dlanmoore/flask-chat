@@ -1,11 +1,20 @@
 {% extends 'base.html' %}
 
-{% block title %}Chat{% endblock %}
+{% block title %}Room {{ room }} · Chat{% endblock %}
 
 {% block content %}
-<h1>Chat</h1>
+<h1>Room {{ room }}</h1>
+
+<nav class="room-switcher" aria-label="Switch room">
+  {% for r in rooms %}
+  <a href="{{ url_for('main.room', room=r) }}"{% if r == room %} aria-current="page"{% endif %}>{{ r }}</a>
+  {% endfor %}
+</nav>
 
 <ul class="messages" id="messages">
+  {% if not messages %}
+  <li class="messages-empty">No messages yet. Say hello.</li>
+  {% endif %}
   {% for message in messages %}
   <li class="message">
     <span class="message-meta">{{ message.user.username }} &middot; {{ message.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
@@ -28,6 +37,7 @@
 {% block scripts %}
 <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
 <script>
+  const room = {{ room|tojson }};
   const socket = io();
   const messages = document.getElementById('messages');
   const form = document.getElementById('chat-form');
@@ -35,7 +45,16 @@
 
   messages.scrollTop = messages.scrollHeight;
 
+  socket.on('connect', () => {
+    socket.emit('join_room', { room });
+  });
+
   socket.on('message', (message) => {
+    const empty = messages.querySelector('.messages-empty');
+    if (empty) {
+      empty.remove();
+    }
+
     const item = document.createElement('li');
     item.className = 'message';
 
@@ -60,7 +79,7 @@
       return;
     }
 
-    socket.emit('send_message', { content });
+    socket.emit('send_message', { content, room });
     input.value = '';
     input.focus();
   });

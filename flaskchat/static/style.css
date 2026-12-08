@@ -1,114 +1,541 @@
-/* ------------------------------------------------------------------
-   Retro theme
-   Tweak these variables to restyle the whole site.
-   ------------------------------------------------------------------ */
+/* ==================================================================
+   Wii U — minimalist retro identity
+   ------------------------------------------------------------------
+   A quiet reinterpretation of Nintendo's early-2010s interface:
+   soft blue light, clean surfaces, tactile controls and a lot of
+   breathing room. One stylesheet styles every page in the app.
+
+   Contents
+   01. Design tokens
+   02. Base & background
+   03. Typography
+   04. Links
+   05. Rooms
+   06. Forms
+   07. Chat
+   08. Responsive
+   09. Motion preferences
+   ================================================================== */
+
+
+/* 01. Design tokens ------------------------------------------------ */
 :root {
-  --background: #f3ecd8;
-  --text: #22201c;
-  --accent: #9c3b2e;
-  --border: #22201c;
-  --font: "Courier New", Courier, monospace;
-  --content-width: 40rem;
+  /* Colour */
+  --blue-700: #065a80;
+  --blue-600: #07709f;
+  --blue-500: #0a8ac0;
+  --blue-100: #d9edf8;
+  --blue-050: #eff8fc;
+
+  --ink: #2b3137;
+  --ink-soft: #5f6d78;
+  --placeholder: #66737e;
+
+  --surface: #ffffff;
+  --line: #e1e8ee;
+  --line-strong: #cdd9e2;
+
+  --page-top: #f7fafc;
+  --page-bottom: #edf2f6;
+
+  /* Typography */
+  --font-sans: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --text-base: 1rem;
+  --text-small: 0.8125rem;
+  --text-h1: clamp(1.5rem, 1.15rem + 1.4vw, 1.95rem);
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.5rem;
+  --space-8: 4rem;
+
+  /* Layout & shape */
+  --content-width: 42rem;
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 14px;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(17, 39, 56, 0.05);
+  --shadow-sm:
+    0 1px 2px rgba(17, 39, 56, 0.05),
+    0 12px 28px -20px rgba(17, 39, 56, 0.3);
+  --shadow-button:
+    0 2px 4px rgba(6, 90, 128, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --shadow-button-hover:
+    0 4px 10px rgba(6, 90, 128, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+  /* Motion */
+  --transition: 150ms ease;
 }
 
-* {
+
+/* 02. Base & background -------------------------------------------- */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 body {
+  position: relative;
+  min-height: 100vh;
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: 3rem 1.25rem;
-  background: var(--background);
-  color: var(--text);
-  font-family: var(--font);
-  line-height: 1.6;
+  padding: clamp(3rem, 7vw, 5rem) 1.5rem 4rem;
+
+  background-color: var(--page-bottom);
+  background-image:
+    radial-gradient(
+      120% 60% at 50% 0%,
+      rgba(10, 138, 192, 0.07),
+      transparent 70%
+    ),
+    linear-gradient(180deg, var(--page-top) 0%, var(--page-bottom) 100%);
+  background-attachment: fixed;
+
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
+/* Thin blue "hardware edge" that frames every page. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--blue-500);
+  z-index: 10;
+  pointer-events: none;
+}
+
+::selection {
+  background: var(--blue-100);
+  color: var(--ink);
+}
+
+
+/* 03. Typography --------------------------------------------------- */
 h1 {
-  margin: 0 0 1.5rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--border);
-  font-size: 1.4rem;
-  font-weight: normal;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  position: relative;
+  margin: 0 0 var(--space-5);
+  padding-bottom: var(--space-3);
+
+  color: var(--ink);
+  font-size: var(--text-h1);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
 }
 
+/* Short blue underline — the quiet Wii U menu cue. */
+h1::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 2.25rem;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--blue-500);
+}
+
+p {
+  margin: var(--space-5) 0 0;
+  color: var(--ink);
+}
+
+
+/* 04. Links -------------------------------------------------------- */
 a {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  color: var(--blue-600);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition);
 }
 
 a:hover {
-  background: var(--accent);
-  color: var(--background);
+  color: var(--blue-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 3px;
+}
+
+/* Standalone links on the home, login and register pages. */
+body > a {
+  display: inline-block;
+  margin: var(--space-1) 0;
+}
+
+
+/* 05. Rooms -------------------------------------------------------- */
+.page-intro {
+  margin: 0 0 var(--space-5);
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.room-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0 0 var(--space-5);
+  padding: 0;
+}
+
+.room-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+
+  color: var(--ink);
+  font-weight: 400;
+  text-decoration: none;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.room-row:hover {
+  background: var(--blue-050);
+  border-color: var(--blue-500);
+  box-shadow: 0 4px 12px -8px rgba(17, 39, 56, 0.35);
+  color: var(--ink);
   text-decoration: none;
 }
 
+.room-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+
+  background: var(--blue-050);
+  border-radius: var(--radius-md);
+
+  color: var(--blue-600);
+  font-size: 1.1rem;
+  font-weight: 700;
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.room-row:hover .room-badge {
+  background: var(--blue-600);
+  color: #ffffff;
+}
+
+.room-name {
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.room-meta {
+  margin-left: auto;
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+}
+
+.room-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-5);
+}
+
+.room-switcher a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    box-shadow var(--transition);
+}
+
+.room-switcher a:hover {
+  background: var(--blue-050);
+  border-color: var(--blue-500);
+  color: var(--blue-700);
+  text-decoration: none;
+}
+
+.room-switcher a[aria-current="page"] {
+  background: linear-gradient(180deg, var(--blue-600) 0%, var(--blue-700) 100%);
+  border-color: var(--blue-700);
+  box-shadow: var(--shadow-button);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+
+/* 06. Forms -------------------------------------------------------- */
 form {
-  margin: 1.5rem 0;
-  padding: 1.25rem;
-  border: 1px solid var(--border);
+  margin: 0 0 var(--space-5);
+  padding: var(--space-5);
+
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
 }
 
 input {
   display: block;
   width: 100%;
-  margin-bottom: 0.75rem;
-  padding: 0.45rem 0.6rem;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: inherit;
+  margin: 0 0 var(--space-3);
+  padding: 0.7rem 0.85rem;
+
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 1px 2px rgba(17, 39, 56, 0.03);
+
+  color: var(--ink);
   font: inherit;
+  font-size: 0.95rem;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    background-color var(--transition);
+}
+
+input::placeholder {
+  color: var(--placeholder);
+  opacity: 1;
+}
+
+input:hover {
+  border-color: #b7c6d2;
 }
 
 input:focus {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
+  outline: none;
+  border-color: var(--blue-500);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px rgba(10, 138, 192, 0.16);
 }
 
 input[type="submit"] {
-  width: auto;
-  margin-bottom: 0;
-  padding: 0.45rem 1.25rem;
-  background: var(--text);
-  color: var(--background);
-  border: 1px solid var(--border);
+  width: 100%;
+  margin: var(--space-1) 0 0;
+  padding: 0.72rem 1.25rem;
+
+  background: linear-gradient(180deg, var(--blue-600) 0%, var(--blue-700) 100%);
+  border: 1px solid var(--blue-700);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-button);
+
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   cursor: pointer;
+  transition:
+    background var(--transition),
+    box-shadow var(--transition),
+    transform 80ms ease;
 }
 
 input[type="submit"]:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: linear-gradient(180deg, #076b99 0%, #054c6b 100%);
+  box-shadow: var(--shadow-button-hover);
 }
 
+input[type="submit"]:active {
+  transform: translateY(1px);
+  box-shadow:
+    0 1px 2px rgba(6, 90, 128, 0.2),
+    inset 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+input[type="submit"]:focus-visible {
+  outline: 2px solid var(--blue-700);
+  outline-offset: 3px;
+}
+
+
+/* 07. Chat --------------------------------------------------------- */
 .messages {
   list-style: none;
-  margin: 1.5rem 0;
-  padding: 1rem;
   max-height: 55vh;
+  margin: 0 0 var(--space-5);
+  padding: 1.25rem 1.35rem;
   overflow-y: auto;
-  border: 1px solid var(--border);
+
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.messages::-webkit-scrollbar {
+  width: 8px;
+}
+
+.messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.messages::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 4px;
+}
+
+.messages::-webkit-scrollbar-thumb:hover {
+  background: var(--blue-500);
 }
 
 .message {
-  margin: 0 0 0.9rem;
+  margin: 0;
+  padding: 0.85rem 0;
+}
+
+.messages-empty {
+  padding: 0.35rem 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.message + .message {
+  border-top: 1px solid var(--line);
+}
+
+.message:first-child {
+  padding-top: 0.15rem;
 }
 
 .message:last-child {
-  margin-bottom: 0;
+  padding-bottom: 0.15rem;
 }
 
 .message-meta {
   display: block;
-  font-size: 0.8rem;
-  color: var(--accent);
+  margin-bottom: 0.25rem;
+
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 .message-content {
   display: block;
+  color: var(--ink);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+/* The composer stays bare: an input and a button, nothing more. */
+#chat-form {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#chat-form input {
+  margin: 0;
+}
+
+#chat-form input[type="text"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.75rem 0.9rem;
+}
+
+#chat-form input[type="submit"] {
+  flex: 0 0 auto;
+  width: auto;
+  margin: 0;
+  padding: 0.75rem 1.35rem;
+}
+
+
+/* 08. Responsive --------------------------------------------------- */
+@media (max-width: 600px) {
+  body {
+    padding: 2.5rem 1.1rem 3rem;
+  }
+
+  form {
+    padding: 1.15rem;
+  }
+
+  .messages {
+    padding: 1rem;
+  }
+
+  .room-row {
+    gap: var(--space-2);
+    padding: var(--space-3);
+  }
+}
+
+
+/* 09. Motion preferences ------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  a,
+  input,
+  input[type="submit"],
+  .room-row,
+  .room-badge,
+  .room-switcher a {
+    transition: none;
+  }
+
+  input[type="submit"]:active {
+    transform: none;
+  }
 }
