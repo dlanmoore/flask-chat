@@ -34,7 +34,7 @@ BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 SECRET_KEY = os.environ.get("SECRET_KEY")
 if not SECRET_KEY:
     raise RuntimeError(
-        "SECRET_KEY is not set. Copy .env to .env and set a value."
+        "SECRET_KEY is not set."
     )
 
 app = Flask(__name__)
