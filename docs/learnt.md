@@ -71,14 +71,17 @@ app.config.update(vs
     SESSION_COOKIE_SECURE=os.environ.get("SESSION_COOKIE_SECURE", "0") == "1",
 )
 
+# Initialise all other imports needed
 db = SQLAlchemy(app)
 bcrypt = Bcrypt(app)
 csrf = CSRFProtect(app)
 login_manager = LoginManager(app)
 login_manager.login_view = "login"
+# Strong session protection protects against session hijacking attempts
 login_manager.session_protection = "strong"
 socketio = SocketIO(app)
 
+# Initialise constant variables
 MAX_USERNAME_LENGTH = 20
 MIN_PASSWORD_LENGTH = 8
 MAX_PASSWORD_LENGTH = 128
