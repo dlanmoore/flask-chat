@@ -56,6 +56,52 @@ socketio = SocketIO(app)                     # Real-time communication
 
 # Define constant variables
 MAX_USERNAME_LENGTH = 20
+MIN_USERNAME_LENGTH = 2
 MIN_PASSWORD_LENGTH = 8
-MAX_PASSWORD_LENGTH = 128
+MAX_PASSWORD_LENGTH = 32
 MAX_MESSAGE_LENGTH = 2000
+
+"""
+USER DATABASE SCHEMA
+db.Model = Database Model for SQLAlchemy
+UserMixin = Provides Flask-Login functionality for the User
+id = Creates an automatically incrementing primary key (int)
+username = MAX_USERNAME_LENGTH, no duplicates, cannot be NULL
+password = Stores the users password hash, cannot be NULL
+messages = Creates a relationship to the message model
+           "Message" Connects to the message model
+           "backref=user" Allows access to the associated user using message.user
+           "lazy=True" Loads messages only when requested
+           "cascade=all,del-orphan" Deletes a users messages their account is deleted
+           
+"""
+class User(db.Model, UserMixin):
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(MAX_USERNAME_LENGTH), unique=True, nullable=False)
+    password = db.Column(db.String(MAX_PASSWORD_LENGTH), nullable=False)
+    messages = db.relationship(
+        "Message",
+        backref="user",
+        lazy=True,
+        cascade="all, delete-orphan",
+    )
+
+"""
+MESSAGE DATABASE SCHEMA
+db.Model = Database Model for SQLAlchemy
+id = Creates an automatically incrementing primary key (int)
+user_id = Stores the users ID using a foreign key that belongs to the `user` table, cannot be NULL
+content = Must not exceed MAX_MESSAGE_LENGTH and it cannot be NULL
+timestamp = "db.DateTime" Designed to store date and time values
+            "nullable=False" Cannot be NULL
+            "default=lambda..." Runs a function to retrieve the current date and time
+"""
+class Message(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
+    content = db.Column(db.String(MAX_MESSAGE_LENGTH), nullable=False)
+    timestamp = db.Column(
+        db.DateTime,
+        nullable=False,
+        default=lambda: datetime.now(timezone.utc),
+    )
