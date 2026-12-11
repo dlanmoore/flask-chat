@@ -307,4 +307,14 @@ def handle_send_message(data):                                                  
             "timestamp": message.timestamp.strftime("%Y-%m-%d %H:%M"),                  # Converts the message's datetime value into a formatted string
         },                                                                              #
         broadcast=True,                                                                 # Send the event out to all connected clients
-    )                                                                                   #
+    )                                                                                   # END
+
+with app.app_context():                                                                 # Create an application context so Flask-SQLAlchemy can access the application
+    db.create_all()                                                                     # Create all database tables defined by the models if they don't already exist
+
+if __name__ == "__main__":                                                              # Only execute this code when this file is run directly
+    socketio.run(                                                                       # Start the Flask-SocketIO server following with these arguments
+        app,                                                                            # Run the flask app
+        debug=os.environ.get("FLASK_DEBUG", "0") == "1",                                # Enable debug mode if the FLASK_DEBUG environment variable is set to "1"
+        allow_unsafe_werkzeug=True,                                                     # Allow the Werkzeug development server to be used for automatic code reloading
+    )                                                                                   # END
