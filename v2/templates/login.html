@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title%}Login | Flask Chat{% endblock %}
+
+{% block content %}
+<h2>Login</h2>
+
+<!-- Submit the form data to the current URL (action="") using the POST method -->
+<form method="post" action="">
+  <!-- Hide all hidden fields in the WTForms LoginForm (including the CSRF token) -->
+  {{ form.hidden_tag() }}
+
+  <p>
+    <!-- Renders the username label associated with the WTForms field -->
+    {{ form.username.label }}<br>
+    <!-- Renders the StringField from the WTForms LoginForm -->
+    {{ form.username(required=True) }}
+  </p>
+
+  <!-- Display all username related errors received from WTForms -->
+  {% for error in form.username.errors %}
+  <p>{{ error }}</p>
+  {% endfor %}
+
+  <p>
+    <!-- Renders the password label associated with the WTForms field -->
+    {{ form.password.label }}<br>
+    <!-- Renders the PasswordField from the WTForms LoginForm -->
+    {{ form.password(required=True) }}
+  </p>
+
+  <!-- Display all password related errors received from WTForms -->
+  {% for error in form.password.errors %}
+  <p>{{ error }}</p>
+  {% endfor %}
+
+  <!-- Render the SubmitField from the WTForms LoginForm -->
+  <p>{{ form.submit() }}</p>
+</form>
+
+<p><a href="{{ url_for('register') }}">Don't have an account? Register here!</a></p>
+{% endblock %}
