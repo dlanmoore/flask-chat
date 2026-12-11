@@ -251,3 +251,11 @@ LOGOUT PAGE ROUTE
 def logout():                                                                           #
     logout_user()                                                                       # Logout the user (clear user session data)
     return redirect(url_for("login"))                                                   # Redirect them to the login page
+
+"""
+DASHBOARD PAGE ROUTE
+"""
+@app.route("/dashboard", methods=["GET"])                                               # Decorator for the dashboard route
+@login_required                                                                         # Cannot access this function without being authenticated (unauthed users get sent to login as configured in Flask-Login)
+def dashboard():                                                                        #
+    return render_template("dashboard.html")                                            # Return the dashboard page
