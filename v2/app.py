@@ -255,7 +255,23 @@ def logout():                                                                   
 """
 DASHBOARD PAGE ROUTE
 """
-@app.route("/dashboard", methods=["GET"])                                               # Decorator for the dashboard route
+@app.route("/dashboard")                                                                # Decorator for the dashboard route
 @login_required                                                                         # Cannot access this function without being authenticated (unauthed users get sent to login as configured in Flask-Login)
 def dashboard():                                                                        #
-    return render_template("dashboard.html")                                            # Return the dashboard page
+    return render_template("dashboard.html")                                            # Load the dashboard page
+
+"""
+CHAT PAGE ROUTE
+"""
+
+@app.route("/chat")                                                                     # Decorator for the chat route
+@login_required                                                                         # Cannot access this function without being authenticated (unauthed users get sent to the login as configured in Flask-Login)
+def chat():                                                                             # 
+    messages = (                                                                        # Create a variable to hold the previous messages
+        Message.query                                                                   # Create a DB query to retrieve previous messages
+        .order_by(Message.timestamp.desc(), Message.id.desc())                          # Order the messages by their timestamps descending (with ID's descending as a tie breaker)
+        .limit(50)                                                                      # Only grab the 50 newest messages
+        .all()                                                                          # Execute the query and store the results inside of the messages variable
+    )                                                                                   #
+    messages.reverse()                                                                  # Reverse the messages, so the newest appear at the bottom of the page
+    return render_template("chat.html", messages=messages)                              # Load the chat page with the messages
