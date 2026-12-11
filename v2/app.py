@@ -128,7 +128,7 @@ class RegisterForm(FlaskForm):                                                  
             "autocomplete": "username",                                                 # Attempts to autocomplete the input on the client-side using saved browser information
             "maxlength": MAX_USERNAME_LENGTH,                                           # Maxlength sets the maximum amount of characters to be accepted into the StringField (client-side)
         },                                                                              #
-    ),                                                                                  #
+    )                                                                                   #
     password = PasswordField(                                                           # password is the variable for the PasswordField, PasswordField creates standard HTML masked password input
         "Password",                                                                     # Password is the label for the PasswordField that gets rendered by WTForms in the HTML
         validators=[                                                                    # Validators define rules that the input must satisfy
@@ -140,7 +140,7 @@ class RegisterForm(FlaskForm):                                                  
             "autocomplete": "new-password",                                             # Tells the browser this field is for creating a NEW password, helping password managers offer password generation.
             "maxlength": MAX_PASSWORD_LENGTH,                                           # Maxlength sets the maximum amount of characters to be accepted into the PasswordField (client-side)
         },                                                                              #
-    ),                                                                                  #
+    )                                                                                   #
     submit = SubmitField("Register")                                                    # Creates a SubmitField button labelled "Register" to submit the form
 
 """
@@ -174,8 +174,8 @@ class LoginForm(FlaskForm):                                                     
             "autocomplete": "new-password",                                             # Tells the browser this field is for creating a NEW password, helping password managers offer password generation.
             "maxlength": MAX_PASSWORD_LENGTH,                                           # Maxlength sets the maximum amount of characters to be accepted into the PasswordField (client-side)
         },                                                                              #
-    ),                                                                                  #
-submit = SubmitField("Login")                                                           #  Creates a SubmitField button labelled "Register" to the submit form
+    )                                                                                   #
+    submit = SubmitField("Login")                                                       #  Creates a SubmitField button labelled "Register" to the submit form
 
 """
 LOGIN MANAGER USER LOADER FUNCTION
@@ -220,8 +220,8 @@ def register():                                                                 
         else:                                                                           # 
             flash("Account created. Please log in.", "success")                         # Else store a temporary success message in the session data ready to be parsed with Jinja2
             return redirect(url_for("login"))                                           # and redirect them to the login page (it was successful)
-    else:                                                                               #
-        return render_template("register.html", form=form)                              # Else render the register page (it was unsuccessful)
+                                                                                        #
+    return render_template("register.html", form=form)                                  # Else render the register page (it was unsuccessful)
 
 """
 LOGIN PAGE ROUTE
@@ -240,8 +240,8 @@ def login():                                                                    
             return redirect(url_for("dashboard"))                                       # And redirect them to the dashboard
         else:                                                                           #
             flash("Incorrect username or password", "error")                            # Else the data was incorrect, and store a temporary error message in the session data ready to be parsed with Jinja2
-    else:                                                                               #
-        return render_template("login.html", form=form)                                 # Else the user did not attempt to login or the validation failed, so show them the login page
+                                                                                        #
+    return render_template("login.html", form=form)                                     # Else the user did not attempt to login or the validation failed, so show them the login page
 
 """
 LOGOUT PAGE ROUTE
