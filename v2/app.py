@@ -263,7 +263,6 @@ def dashboard():                                                                
 """
 CHAT PAGE ROUTE
 """
-
 @app.route("/chat")                                                                     # Decorator for the chat route
 @login_required                                                                         # Cannot access this function without being authenticated (unauthed users get sent to the login as configured in Flask-Login)
 def chat():                                                                             # 
@@ -275,3 +274,10 @@ def chat():                                                                     
     )                                                                                   #
     messages.reverse()                                                                  # Reverse the messages, so the newest appear at the bottom of the page
     return render_template("chat.html", messages=messages)                              # Load the chat page with the messages
+
+"""
+SOCKET IO CONNECTION
+"""
+@socketio.on("connect")                                                                 # On the event of "connect"
+def handle_connect():                                                                   #
+    return current_user.is_authenticated                                                # Return True if authenticated (allowing the socket connection), or False (rejecting it)
