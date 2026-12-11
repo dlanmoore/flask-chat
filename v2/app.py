@@ -111,37 +111,37 @@ Inherits from FlaskForm in Flask-WTF
 
 Defines the registration class and its validation rules to be instantiated later
 """
-class RegisterForm(FlaskForm):                                                         # FlaskForm is a base class provided by Flask-WTF to give Flask integration & CSRF protection
-    username = StringField(                                                            # username is the variable for the StringField, StringField creates standard HTML text input 
-        "Username",                                                                    # Username is the label for the StringField that gets rendered by WTForms in the HTML
-        validators=[                                                                   # Validators define rules that the input must satisfy
-            InputRequired(),                                                           # 1: Cannot be empty
-            Length(min=MIN_USERNAME_LENGTH, max=MAX_USERNAME_LENGTH),                  # 2: Must sit within defined character lengths (server-side)
-            Regexp(                                                                    #
-                r"^[A-Za-z0-9_]+$",                                                    # 3: Must fit within the boundaries of the regular expression
-                message="Username may only contain letters, numbers and underscores.", #    If it doesnt, add error message to WTForms field errors for Jinja2 to display
-            ),                                                                         #
-        ],                                                                             # FILTERS (requires function input)
-        filters=[lambda value: value.strip() if value else value],                     # Strip the whitespace of the input, if the input exists.
-        render_kw={                                                                    # RENDER_KW (render leyword arguments): a dict of HTML attributes to be rendered when the form is
-            "placeholder": "Username",                                                 # Displays placeholder text for "username" variable
-            "autocomplete": "username",                                                # Attempts to autocomplete the input on the client-side using saved browser information
-            "maxlength": MAX_USERNAME_LENGTH,                                          # Maxlength sets the maximum amount of characters to be accepted into the StringField (client-side)
-        },                                                                             #
-    ),                                                                                 #
-    password = PasswordField(                                                          # password is the variable for the PasswordField, PasswordField creates standard HTML masked password input
-        "Password",                                                                    # Password is the label for the PasswordField that gets rendered by WTForms in the HTML
-        validators=[                                                                   # Validators define rules that the input must satisfy
-            InputRequired(),                                                           # 1: Cannot be empty
-            Length(min=MIN_PASSWORD_LENGTH, max=MAX_PASSWORD_LENGTH),                  # 2: Must sit within defined character lengths (server-side)
-        ],                                                                             #
-        render_kw={                                                                    # RENDER_KW (render keyword arguments): a dict of HTML attributes to be rendered when the form is
-            "placeholder": "Password",                                                 # Displays placeholder text for "password" variable
-            "autocomplete": "new-password",                                            # Tells the browser this field is for creating a NEW password, helping password managers offer password generation.
-            "maxlength": MAX_PASSWORD_LENGTH,                                          # Maxlength sets the maximum amount of characters to be accepted into the PasswordField (client-side)
-        },                                                                             #
-    ),                                                                                 #
-    submit = SubmitField("Register")                                                   # Creates a SubmitField button labelled "Register" to submit the form
+class RegisterForm(FlaskForm):                                                          # FlaskForm is a base class provided by Flask-WTF to give Flask integration & CSRF protection
+    username = StringField(                                                             # username is the variable for the StringField, StringField creates standard HTML text input 
+        "Username",                                                                     # Username is the label for the StringField that gets rendered by WTForms in the HTML
+        validators=[                                                                    # Validators define rules that the input must satisfy
+            InputRequired(),                                                            # 1: Cannot be empty
+            Length(min=MIN_USERNAME_LENGTH, max=MAX_USERNAME_LENGTH),                   # 2: Must sit within defined character lengths (server-side)
+            Regexp(                                                                     #
+                r"^[A-Za-z0-9_]+$",                                                     # 3: Must fit within the boundaries of the regular expression
+                message="Username may only contain letters, numbers and underscores.",  #    If it doesnt, add error message to WTForms field errors for Jinja2 to display
+            ),                                                                          #
+        ],                                                                              # FILTERS (requires function input)
+        filters=[lambda value: value.strip() if value else value],                      # Strip the whitespace of the input, if the input exists.
+        render_kw={                                                                     # RENDER_KW (render leyword arguments): a dict of HTML attributes to be rendered when the form is
+            "placeholder": "Username",                                                  # Displays placeholder text for "username" variable
+            "autocomplete": "username",                                                 # Attempts to autocomplete the input on the client-side using saved browser information
+            "maxlength": MAX_USERNAME_LENGTH,                                           # Maxlength sets the maximum amount of characters to be accepted into the StringField (client-side)
+        },                                                                              #
+    ),                                                                                  #
+    password = PasswordField(                                                           # password is the variable for the PasswordField, PasswordField creates standard HTML masked password input
+        "Password",                                                                     # Password is the label for the PasswordField that gets rendered by WTForms in the HTML
+        validators=[                                                                    # Validators define rules that the input must satisfy
+            InputRequired(),                                                            # 1: Cannot be empty
+            Length(min=MIN_PASSWORD_LENGTH, max=MAX_PASSWORD_LENGTH),                   # 2: Must sit within defined character lengths (server-side)
+        ],                                                                              #
+        render_kw={                                                                     # RENDER_KW (render keyword arguments): a dict of HTML attributes to be rendered when the form is
+            "placeholder": "Password",                                                  # Displays placeholder text for "password" variable
+            "autocomplete": "new-password",                                             # Tells the browser this field is for creating a NEW password, helping password managers offer password generation.
+            "maxlength": MAX_PASSWORD_LENGTH,                                           # Maxlength sets the maximum amount of characters to be accepted into the PasswordField (client-side)
+        },                                                                              #
+    ),                                                                                  #
+    submit = SubmitField("Register")                                                    # Creates a SubmitField button labelled "Register" to submit the form
 
 """
 LOGIN FORM DEFINITION
@@ -149,52 +149,52 @@ Inherits from FlaskForm in Flask-WTF
 
 Defines the login class and its validation rules to be instantiated later
 """
-class LoginForm(FlaskForm):                                                            # FlaskForm is a base class provided by Flask-WTF to give Flask integration & CSRF protection
-    username = StringField(                                                            # username is the variable for the StringField, StringField creates standard HTML text input
-        "Username",                                                                    # Username is the label for the StringField that gets rendered by WTForms in the HTML
-        validators=[                                                                   # Validators define rules that the input must satisfy
-            InputRequired(),                                                           # 1. Cannot be empty
-            Length(max=MAX_USERNAME_LENGTH, min=MIN_USERNAME_LENGTH),                  # 2. Must sit within the defined character lengths (server-side)
-        ],                                                                             # FILTERS (requires function input)
-        filters=[lambda value: value.strip() if value else value],                     # Strip the whitespace of the input, if the input exists.
-        render_kw={                                                                    # RENDER_KW (render keyword arguments): a dict of HTML attributes to be rendered when the form is
-            "placeholder": "Password",                                                 # Displays placeholder text for "password" variable
-            "autocomplete": "username",                                                # Attempts to autocomplete the input on the client-side using saved browser information
-            "maxlength": MAX_USERNAME_LENGTH,                                          # Maxlength sets the maximum amount of characters to be accepted into the StringField (client-side)
-        },                                                                             # 
-    )                                                                                  #
-    password = PasswordField(                                                          # password is the variable for the PasswordField, PasswordField creates standard HTML masked password input
-        "Password",                                                                    # Password is the label for the PasswordField that gets rendered by WTForms in the HTML
-        validators=[                                                                   # Validators define rules that the input must satisfy
-            InputRequired(),                                                           # 1. Cannot be empty
-            Length(min=MIN_USERNAME_LENGTH, max=MAX_PASSWORD_LENGTH),                  # 2. Must sit within defined character limits (server-side)
-        ],                                                                             #
-        render_kw={                                                                    # RENDER_KW (render keyword arguments): a dict of HTML attributes to be rendered when the form is
-            "placeholder": "Password",                                                 # Displays placeholder text for "password" varialbe
-            "autocomplete": "new-password",                                            # Tells the browser this field is for creating a NEW password, helping password managers offer password generation.
-            "maxlength": MAX_PASSWORD_LENGTH,                                          # Maxlength sets the maximum amount of characters to be accepted into the PasswordField (client-side)
-        },                                                                             #
-    ),                                                                                 #
-submit = SubmitField("Login")                                                          # Creates a SubmitField button labelled "Register" to the submit form
+class LoginForm(FlaskForm):                                                             # FlaskForm is a base class provided by Flask-WTF to give Flask integration & CSRF protection
+    username = StringField(                                                             # username is the variable for the StringField, StringField creates standard HTML text input
+        "Username",                                                                     # Username is the label for the StringField that gets rendered by WTForms in the HTML
+        validators=[                                                                    # Validators define rules that the input must satisfy
+            InputRequired(),                                                            # 1. Cannot be empty
+            Length(max=MAX_USERNAME_LENGTH, min=MIN_USERNAME_LENGTH),                   # 2. Must sit within the defined character lengths (server-side)
+        ],                                                                              # FILTERS (requires function input)
+        filters=[lambda value: value.strip() if value else value],                      # Strip the whitespace of the input, if the input exists.
+        render_kw={                                                                     # RENDER_KW (render keyword arguments): a dict of HTML attributes to be rendered when the form is
+            "placeholder": "Password",                                                  # Displays placeholder text for "password" variable
+            "autocomplete": "username",                                                 # Attempts to autocomplete the input on the client-side using saved browser information
+            "maxlength": MAX_USERNAME_LENGTH,                                           # Maxlength sets the maximum amount of characters to be accepted into the StringField (client-side)
+        },                                                                              # 
+    )                                                                                   #
+    password = PasswordField(                                                           # password is the variable for the PasswordField, PasswordField creates standard HTML masked password input
+        "Password",                                                                     # Password is the label for the PasswordField that gets rendered by WTForms in the HTML
+        validators=[                                                                    # Validators define rules that the input must satisfy
+            InputRequired(),                                                            # 1. Cannot be empty
+            Length(min=MIN_USERNAME_LENGTH, max=MAX_PASSWORD_LENGTH),                   # 2. Must sit within defined character limits (server-side)
+        ],                                                                              #
+        render_kw={                                                                     # RENDER_KW (render keyword arguments): a dict of HTML attributes to be rendered when the form is
+            "placeholder": "Password",                                                  # Displays placeholder text for "password" varialbe
+            "autocomplete": "new-password",                                             # Tells the browser this field is for creating a NEW password, helping password managers offer password generation.
+            "maxlength": MAX_PASSWORD_LENGTH,                                           # Maxlength sets the maximum amount of characters to be accepted into the PasswordField (client-side)
+        },                                                                              #
+    ),                                                                                  #
+submit = SubmitField("Login")                                                           #  Creates a SubmitField button labelled "Register" to the submit form
 
 """
 LOGIN MANAGER USER LOADER FUNCTION
 """
-@login_manager.user_loader                        # Retrieve a user from the database
-def load_user(user_id):                           # Function requires a user id
-    try:                                          #
-        return db.session.get(User, int(user_id)) # Returns the user object
-    except (TypeError, ValueError):               #
-        return None                               # If not found, return None
+@login_manager.user_loader                                                              # Retrieve a user from the database
+def load_user(user_id):                                                                 # Function requires a user id
+    try:                                                                                #
+        return db.session.get(User, int(user_id))                                       # Returns the user object
+    except (TypeError, ValueError):                                                     #
+        return None                                                                     # If not found, return None
 
 """
 INDEX PAGE ROUTE
 """
-@app.route("/")                               # Decorator for the index function
-def index():                                  #
-    if current_user.is_authenticated:         # If the current user is logged in
-        return redirect(url_for("dashboard")) # Then redirect them to the dashboard page
-    return redirect(url_for("login"))         # Else, send them to the login page
+@app.route("/")                                                                         # Decorator for the index function
+def index():                                                                            #
+    if current_user.is_authenticated:                                                   # If the current user is logged in
+        return redirect(url_for("dashboard"))                                           # Then redirect them to the dashboard page
+    return redirect(url_for("login"))                                                   # Else, send them to the login page
 
 """
 REGISTER PAGE ROUTE
@@ -222,3 +222,23 @@ def register():                                                                 
             return redirect(url_for("login"))                                           # and redirect them to the login page (it was successful)
     else:                                                                               #
         return render_template("register.html", form=form)                              # Else render the register page (it was unsuccessful)
+
+"""
+LOGIN PAGE ROUTE
+"""
+@app.route("/login", methods=["GET", "POST"])                                           # Decorator for the login function
+def login():                                                                            #
+    if current_user.is_authenticated:                                                   # If the current user is logged in
+        return redirect(url_for("dashboard"))                                           # Then redirect them to the dashboard page
+                                                                                        #
+    form = LoginForm()                                                                  # Create an instance of the LoginForm class
+    if form.validate_on_submit():                                                       # If the form is submitted and valid
+        user = User.query.filter_by(username=form.username.data).first()                # Then set the username to the form's username data field
+                                                                                        #
+        if user and bcrypt.check_password_hash(user.password, form.password.data):      # If user exists, check whether their entered password matches the hashed password stored in the DB
+            login_user(user)
+            return redirect(url_for("chat"))
+
+        flash("Incorrect username or password", "error")
+
+    return render_template("login.html", form=form)
