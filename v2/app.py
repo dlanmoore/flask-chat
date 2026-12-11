@@ -176,3 +176,14 @@ class LoginForm(FlaskForm):                                                     
         },                                                                             #
     ),                                                                                 #
 submit = SubmitField("Login")                                                          # Creates a SubmitField button labelled "Register" to the submit form
+
+"""
+LOGIN MANAGER USER LOADER FUNCTION
+Use this function to retrieve a user from a database
+"""
+@login_manager.user_loader                        # 
+def load_user(user_id):                           # Function requires a user id
+    try:                                          #
+        return db.session.get(User, int(user_id)) # Returns the user object
+    except (TypeError, ValueError):               #
+        return None                               # If not found, return None
