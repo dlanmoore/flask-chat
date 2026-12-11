@@ -72,8 +72,7 @@ messages = Creates a relationship to the message model
            "Message" Connects to the message model
            "backref=user" Allows access to the associated user using message.user
            "lazy=True" Loads messages only when requested
-           "cascade=all,del-orphan" Deletes a users messages their account is deleted
-           
+           "cascade=all,del-orphan" Deletes a users messages their account is deleted  
 """
 class User(db.Model, UserMixin):
     id = db.Column(db.Integer, primary_key=True)
@@ -143,3 +142,37 @@ class RegisterForm(FlaskForm):                                                  
         },                                                                             #
     ),                                                                                 #
     submit = SubmitField("Register")                                                   # Creates a SubmitField button labelled "Register" to submit the form
+
+"""
+LOGIN FORM DEFINITION
+Inherits from FlaskForm in Flask-WTF
+
+Defines the login class and its validation rules to be instantiated later
+"""
+class LoginForm(FlaskForm):                                                            # FlaskForm is a base class provided by Flask-WTF to give Flask integration & CSRF protection
+    username = StringField(                                                            # username is the variable for the StringField, StringField creates standard HTML text input
+        "Username",                                                                    # Username is the label for the StringField that gets rendered by WTForms in the HTML
+        validators=[                                                                   # Validators define rules that the input must satisfy
+            InputRequired(),                                                           # 1. Cannot be empty
+            Length(max=MAX_USERNAME_LENGTH, min=MIN_USERNAME_LENGTH),                  # 2. Must sit within the defined character lengths (server-side)
+        ],                                                                             # FILTERS (requires function input)
+        filters=[lambda value: value.strip() if value else value],                     # Strip the whitespace of the input, if the input exists.
+        render_kw={                                                                    # RENDER_KW (render keyword arguments): a dict of HTML attributes to be rendered when the form is
+            "placeholder": "Password",                                                 # Displays placeholder text for "password" variable
+            "autocomplete": "username",                                                # Attempts to autocomplete the input on the client-side using saved browser information
+            "maxlength": MAX_USERNAME_LENGTH,                                          # Maxlength sets the maximum amount of characters to be accepted into the StringField (client-side)
+        },                                                                             # 
+    )                                                                                  #
+    password = PasswordField(                                                          # password is the variable for the PasswordField, PasswordField creates standard HTML masked password input
+        "Password",                                                                    # Password is the label for the PasswordField that gets rendered by WTForms in the HTML
+        validators=[                                                                   # Validators define rules that the input must satisfy
+            InputRequired(),                                                           # 1. Cannot be empty
+            Length(min=MIN_USERNAME_LENGTH, max=MAX_PASSWORD_LENGTH),                  # 2. Must sit within defined character limits (server-side)
+        ],                                                                             #
+        render_kw={                                                                    # RENDER_KW (render keyword arguments): a dict of HTML attributes to be rendered when the form is
+            "placeholder": "Password",                                                 # Displays placeholder text for "password" varialbe
+            "autocomplete": "new-password",                                            # Tells the browser this field is for creating a NEW password, helping password managers offer password generation.
+            "maxlength": MAX_PASSWORD_LENGTH,                                          # Maxlength sets the maximum amount of characters to be accepted into the PasswordField (client-side)
+        },                                                                             #
+    ),                                                                                 #
+submit = SubmitField("Login")                                                          # Creates a SubmitField button labelled "Register" to the submit form
