@@ -218,7 +218,7 @@ def register():                                                                 
             db.session.rollback()                                                       # Rollback the DB to its prior state
             flash("Username is already taken.", "error")                                # and store a temporary error message in the session data to be parsed with Jinja2
         else:                                                                           # 
-            flash("Account created. Please log in.", "success")                         # Else store a temporary success message in the sessoin data to be parsed with Jinja2
+            flash("Account created. Please log in.", "success")                         # Else store a temporary success message in the session data ready to be parsed with Jinja2
             return redirect(url_for("login"))                                           # and redirect them to the login page (it was successful)
     else:                                                                               #
         return render_template("register.html", form=form)                              # Else render the register page (it was unsuccessful)
@@ -236,9 +236,9 @@ def login():                                                                    
         user = User.query.filter_by(username=form.username.data).first()                # Then set the username to the form's username data field
                                                                                         #
         if user and bcrypt.check_password_hash(user.password, form.password.data):      # If user exists, check whether their entered password matches the hashed password stored in the DB
-            login_user(user)
-            return redirect(url_for("chat"))
-
-        flash("Incorrect username or password", "error")
-
-    return render_template("login.html", form=form)
+            login_user(user)                                                            # If yes, login the user by storing their ID in the session and mark them as authenticated
+            return redirect(url_for("dashboard"))                                       # And redirect them to the dashboard
+        else:                                                                           #
+            flash("Incorrect username or password", "error")                            # Else the data was incorrect, and store a temporary error message in the session data ready to be parsed with Jinja2
+    else:                                                                               #
+        return render_template("login.html", form=form)                                 # Else the user did not attempt to login or the validation failed, so show them the login page
