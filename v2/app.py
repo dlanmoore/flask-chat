@@ -211,3 +211,14 @@ def register():                                                                 
             password=bcrypt.generate_password_hash(form.password.data).decode("utf-8"), # Hash the password and decode it to a string from a bytes object
         )                                                                               #
         db.session.add(user)                                                            # Add the new user to the database session (staging area)
+                                                                                        #
+        try:                                                                            #
+            db.session.commit()                                                         # Try to commit the staged changes to the DB
+        except IntegrityError:                                                          # If the data is inaccurate
+            db.session.rollback()                                                       # Rollback the DB to its prior state
+            flash("Username is already taken.", "error")                                # and store a temporary error message in the session data to be parsed with Jinja2
+        else:                                                                           # 
+            flash("Account created. Please log in.", "success")                         # Else store a temporary success message in the sessoin data to be parsed with Jinja2
+            return redirect(url_for("login"))                                           # and redirect them to the login page (it was successful)
+    else:                                                                               #
+        return render_template("register.html", form=form)                              # Else render the register page (it was unsuccessful)
