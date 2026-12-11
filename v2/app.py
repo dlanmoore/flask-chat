@@ -278,6 +278,33 @@ def chat():                                                                     
 """
 SOCKET IO CONNECTION
 """
-@socketio.on("connect")                                                                 # On the event of "connect"
-def handle_connect():                                                                   #
+@socketio.on("connect")                                                                 # Listen for the INCOMING event "connect" (predefined event)
+def handle_connect():                                                                   # A function that executes when the event is recieved
     return current_user.is_authenticated                                                # Return True if authenticated (allowing the socket connection), or False (rejecting it)
+
+"""
+SOCKET IO SEND MESSAGE
+"""
+@socketio.on("send_message")                                                            # Listen for the INCOMING event "send_message" (custom event)
+def handle_send_message(data):                                                          # A function that executes when the event is recieved
+    if not current_user.is_authenticated:                                               # If the user is not authenticated,
+        return None                                                                     # Terminate the function
+                                                                                        #
+    content = (data.get("content") if isinstance(data, dict) else "") or ""             # Retrieve the value associated with the "content" key if data is a dictionary; otherwise use an empty string (also default to empty string if the value is falsy)
+    content = content.strip()                                                           # Strip the recieved content of trailing whitespace at either end
+    if not content or len(content) > MAX_MESSAGE_LENGTH:                                # If there is no content, or the size of the content exceeds the MAX_MESSAGE_LENGTH,
+        return None                                                                     # Terminate the function
+                                                                                        #
+    message = Message(user_id=current_user.id, content=content)                         # Create a new message (using the Message class) using the users ID and the recieved content
+    db.session.add(message)                                                             # Add the message to the database session (staging area)
+    db.session.commit()                                                                 # Commit the DB's staging area
+                                                                                        #
+    emit(                                                                               # Send the OUTGOING event (and its data) to all connected clients
+        "message",                                                                      # Send the OUTGOING event called message
+        {                                                                               #
+            "username": current_user.username,                                          # The username is the current users username
+            "content": message.content,                                                 # The content is the content recieved earlier
+            "timestamp": message.timestamp.strftime("%Y-%m-%d %H:%M"),                  # Converts the message's datetime value into a formatted string
+        },                                                                              #
+        broadcast=True,                                                                 # Send the event out to all connected clients
+    )                                                                                   #
