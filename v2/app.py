@@ -187,8 +187,27 @@ def load_user(user_id):                           # Function requires a user id
     except (TypeError, ValueError):               #
         return None                               # If not found, return None
 
-@app.route("/")                               # Index Page Route
+"""
+INDEX PAGE ROUTE
+"""
+@app.route("/")                               # Decorator for the index function
 def index():                                  #
     if current_user.is_authenticated:         # If the current user is logged in
         return redirect(url_for("dashboard")) # Then redirect them to the dashboard page
     return redirect(url_for("login"))         # Else, send them to the login page
+
+"""
+REGISTER PAGE ROUTE
+"""
+@app.route("/register", methods=["GET", "POST"])                                        # Decorator for the register function
+def register():                                                                         #
+    if current_user.is_authenticated:                                                   # If the current user is logged in
+        return redirect(url_for("dashboard"))                                           # Then redirect them to the dashboard page
+                                                                                        #
+    form = RegisterForm()                                                               # Create an instance of the RegisterForm class
+    if form.validate_on_submit():                                                       # If the form is submitted and valid
+        user = User(                                                                    # Create a new user object from the User class
+            username=form.username.data,                                                # Set the username to the form's username data field
+            password=bcrypt.generate_password_hash(form.password.data).decode("utf-8"), # Hash the password and decode it to a string from a bytes object
+        )                                                                               #
+        db.session.add(user)                                                            # Add the new user to the database session (staging area)
