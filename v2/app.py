@@ -179,11 +179,16 @@ submit = SubmitField("Login")                                                   
 
 """
 LOGIN MANAGER USER LOADER FUNCTION
-Use this function to retrieve a user from a database
 """
-@login_manager.user_loader                        # 
+@login_manager.user_loader                        # Retrieve a user from the database
 def load_user(user_id):                           # Function requires a user id
     try:                                          #
         return db.session.get(User, int(user_id)) # Returns the user object
     except (TypeError, ValueError):               #
         return None                               # If not found, return None
+
+@app.route("/")                               # Index Page Route
+def index():                                  #
+    if current_user.is_authenticated:         # If the current user is logged in
+        return redirect(url_for("dashboard")) # Then redirect them to the dashboard page
+    return redirect(url_for("login"))         # Else, send them to the login page
