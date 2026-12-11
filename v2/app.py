@@ -246,7 +246,7 @@ def login():                                                                    
 """
 LOGOUT PAGE ROUTE
 """
-@app.route("/logout", methods=["POST"])                                                 # Decorator for the logout route (only accept POST requests)
+@app.route("/logout")                                                                   # Decorator for the logout route (only accept POST requests)
 @login_required                                                                         # Cannot access this function without being authenticated (unauthed users get sent to login as configured in Flask-Login)
 def logout():                                                                           #
     logout_user()                                                                       # Logout the user (clear user session data)
