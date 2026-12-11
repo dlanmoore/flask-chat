@@ -242,3 +242,12 @@ def login():                                                                    
             flash("Incorrect username or password", "error")                            # Else the data was incorrect, and store a temporary error message in the session data ready to be parsed with Jinja2
     else:                                                                               #
         return render_template("login.html", form=form)                                 # Else the user did not attempt to login or the validation failed, so show them the login page
+
+"""
+LOGOUT PAGE ROUTE
+"""
+@app.route("/logout", methods=["POST"])                                                 # Decorator for the logout route (only accept POST requests)
+@login_required                                                                         # Cannot access this function without being authenticated (unauthed users get sent to login as configured in Flask-Login)
+def logout():                                                                           #
+    logout_user()                                                                       # Logout the user (clear user session data)
+    return redirect(url_for("login"))                                                   # Redirect them to the login page
