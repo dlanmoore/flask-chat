@@ -18,7 +18,11 @@ nav {
   font-size: 36px;
   font-weight: bolder;
   background-color: #1a659e;
+}
+
+nav a {
   color: white;
+  text-decoration: none;
 }
 
 #links {

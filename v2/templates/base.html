@@ -20,7 +20,7 @@
   <body class="{% block body_class %}{% endblock %}">
     <header>
       <nav>
-        Flask Chat
+        <a href="{{ url_for('index') }}">Flask Chat</a>
       </nav>
       <div id="links">
         {% if current_user.is_authenticated %}
