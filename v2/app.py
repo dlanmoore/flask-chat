@@ -220,9 +220,7 @@ INDEX PAGE ROUTE
 """
 @app.route("/")                                                                         # Decorator for the index function
 def index():                                                                            #
-    if current_user.is_authenticated:                                                   # If the current user is logged in
-        return redirect(url_for("dashboard"))                                           # Then redirect them to the dashboard page
-    return redirect(url_for("login"))                                                   # Else, send them to the login page
+    return render_template("index.html")                                                # Send user to the index page
 
 """
 REGISTER PAGE ROUTE

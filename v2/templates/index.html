@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section id="main">
+  <p>
+    <strong>Flask Chat</strong> is a real-time messaging application featuring multiple chatrooms,
+    user authentication, and persistent message history.
+  </p>
+  <p>
+    Connect with other users, exchange ideas, and keep conversations going wherever you are. Sign up for free today!
+  </p>
+</section>
+
+{% endblock %}
