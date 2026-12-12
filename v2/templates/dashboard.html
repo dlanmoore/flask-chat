@@ -1,15 +1,18 @@
 {% extends "base.html" %}
 
 {% block title%}Dashboard | Flask Chat{% endblock %}
+{% block body_class %}dashboard{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
 
 {% block content %}
 
-<h1>Dashboard</h1>
-
-<section id="chatroom-links">
+<nav id="chatroom-links" aria-label="Chat rooms">
   {% for room in rooms %}
-  <a href="{{ url_for('room', room=room) }}">Room {{ room }}</a>
+  <a href="{{ url_for('room', room=room) }}" id="room-style">Room {{ room }}</a>
   {% endfor %}
-</section>
+</nav>
 
 {% endblock %}

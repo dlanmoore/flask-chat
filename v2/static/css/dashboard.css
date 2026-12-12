@@ -1,0 +1,84 @@
+/* Dashboard room tiles — one square card per room.
+   Loaded only on the dashboard page (see dashboard.html). */
+
+/* Centre the tile grid between the site header and footer */
+body.dashboard main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+/* Responsive grid of square tiles: four across on desktop,
+   fewer as the screen narrows */
+#chatroom-links {
+  counter-reset: room;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+
+  width: 100%;
+  max-width: 660px;
+
+  /* Neutralise the global `nav` styling from styles.css, which paints
+     the site header blue. The tile grid should have no background. */
+  padding: 0;
+  background-color: transparent;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* Each room is its own square card, all sharing the same style */
+#chatroom-links a {
+  counter-increment: room;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  aspect-ratio: 1;
+  padding: 20px;
+
+  background-color: #ffffff;
+  border: 1px solid #e3e7ea;
+  border-radius: 8px;
+
+  color: #14507e;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 0.2px;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Large room number above the label, generated from the list order */
+#chatroom-links a::before {
+  content: counter(room, decimal-leading-zero);
+
+  color: #bfd7e8;
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+/* Instant hover/focus feedback (no animations) */
+#chatroom-links a:hover,
+#chatroom-links a:focus {
+  background-color: #f5f6f7;
+  border-color: #1a659e;
+  color: #1a659e;
+}
+
+#chatroom-links a:hover::before,
+#chatroom-links a:focus::before {
+  color: #94bdd9;
+}
+
+#chatroom-links a:focus {
+  outline: 2px solid #14507e;
+  outline-offset: 2px;
+}
