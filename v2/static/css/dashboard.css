@@ -60,8 +60,3 @@ body.dashboard main {
 #chatroom-links a:hover::before, #chatroom-links a:focus::before {
   color: #94bdd9;
 }
-
-#chatroom-links a:focus {
-  outline: 2px solid #14507e;
-  outline-offset: 2px;
-}
