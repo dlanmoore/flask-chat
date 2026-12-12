@@ -35,7 +35,9 @@
       placeholder="Message"
       required
     >
-    <button type="submit">Send</button>
+    <button type="submit" aria-label="Send">
+      <img src="{{ url_for('static', filename='images/send.svg') }}" alt="" width="16" height="16">
+    </button>
   </form>
 
 </section>
