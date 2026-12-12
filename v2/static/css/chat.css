@@ -1,0 +1,114 @@
+/* Chat card, styled to match the login/register form cards.
+   Loaded only on the chat page (see chat.html). */
+
+/* Centre the card in the space between the site header and footer */
+body.chat main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.chat-card {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  max-width: 600px;
+  height: min(70vh, 600px);
+
+  overflow: hidden;
+  background-color: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.chat-card h2 {
+  padding: 20px;
+  background-color: #1a659e;
+  color: #ffffff;
+  font-size: 24px;
+  text-align: center;
+}
+
+/* Message list */
+
+#messages {
+  flex: 1;
+  overflow-y: auto;
+
+  margin: 0;
+  padding: 20px;
+
+  list-style: none;
+}
+
+#messages li {
+  margin-bottom: 12px;
+}
+
+#messages li:last-child {
+  margin-bottom: 0;
+}
+
+#messages strong {
+  color: #1a659e;
+}
+
+#messages small {
+  margin-left: 8px;
+  color: #777777;
+  font-size: 12px;
+}
+
+#messages p {
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* Message input row */
+
+#chat-form {
+  display: flex;
+  gap: 8px;
+
+  margin: 0;
+  padding: 16px 20px;
+
+  border-top: 1px solid #eeeeee;
+}
+
+#chat-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+
+  border: 1px solid #dddddd;
+  border-radius: 4px;
+
+  font: inherit;
+}
+
+#chat-form input:focus {
+  outline: 2px solid #1a659e;
+  outline-offset: -1px;
+}
+
+#chat-form button {
+  padding: 10px 20px;
+
+  border: 0;
+  border-radius: 4px;
+  background-color: #1a659e;
+
+  color: #ffffff;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#chat-form button:hover {
+  background-color: #14507e;
+}
