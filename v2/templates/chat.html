@@ -11,8 +11,8 @@
   {% for message in messages %}
   <li>
     <strong>{{ message.user.username }}</strong>
-    <small>{{ message.timestamp.strftime("%Y-%m-%d %H:%M) }}</small>
-    <p>{{message.content }}</p>
+    <small>{{ message.timestamp.strftime("%Y-%m-%d %H:%M") }}</small>
+    <p>{{ message.content }}</p>
   </li>
   {% endfor %}
 </ul>
@@ -25,8 +25,8 @@
     maxlength="2000"
     placeholder="Message"
     required
-    >
-    <button type="submit">Send</button>
+  >
+  <button type="submit">Send</button>
 </form>
 
 {% endblock %}
