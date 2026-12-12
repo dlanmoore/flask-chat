@@ -27,14 +27,7 @@
   </ul>
 
   <form id="chat-form" autocomplete="off">
-    <input
-      id="message-input"
-      name="content"
-      type="text"
-      maxlength="2000"
-      placeholder="Message"
-      required
-    >
+    <input id="message-input" name="content" type="text" maxlength="2000" placeholder="Message" required>
     <button type="submit" aria-label="Send">
       <img src="{{ url_for('static', filename='images/send.svg') }}" alt="" width="16" height="16">
     </button>

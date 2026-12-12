@@ -1,7 +1,3 @@
-/* Chat card, styled to match the login/register form cards.
-   Loaded only on the chat page (see chat.html). */
-
-/* Centre the card in the space between the site header and footer */
 body.chat main {
   flex: 1;
   display: flex;
@@ -13,11 +9,9 @@ body.chat main {
 .chat-card {
   display: flex;
   flex-direction: column;
-
   width: 100%;
   max-width: 600px;
   height: min(70vh, 600px);
-
   overflow: hidden;
   background-color: #ffffff;
   border-radius: 4px;
@@ -32,15 +26,11 @@ body.chat main {
   text-align: center;
 }
 
-/* Message list */
-
 #messages {
   flex: 1;
   overflow-y: auto;
-
   margin: 0;
   padding: 20px;
-
   list-style: none;
 }
 
@@ -68,15 +58,11 @@ body.chat main {
   white-space: pre-wrap;
 }
 
-/* Message input row */
-
 #chat-form {
   display: flex;
   gap: 8px;
-
   margin: 0;
   padding: 16px 20px;
-
   border-top: 1px solid #eeeeee;
 }
 
@@ -84,10 +70,8 @@ body.chat main {
   flex: 1;
   min-width: 0;
   padding: 10px;
-
   border: 1px solid #dddddd;
   border-radius: 4px;
-
   font: inherit;
 }
 
@@ -100,13 +84,10 @@ body.chat main {
   display: flex;
   align-items: center;
   justify-content: center;
-
   padding: 10px 16px;
-
   border: 0;
   border-radius: 4px;
   background-color: #1a659e;
-
   color: #ffffff;
   font: inherit;
   font-weight: bold;

@@ -7,7 +7,6 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-
   background-color: #fffaff;
   font-family: "Kumbh Sans", sans-serif;
 }
@@ -15,11 +14,9 @@ body {
 nav {
   padding: 4px;
   text-align: center;
-
   font-family: "Kumbh Sans", sans-serif;
   font-size: 36px;
   font-weight: bolder;
-
   background-color: #1a659e;
   color: white;
 }
@@ -28,12 +25,10 @@ nav {
   display: flex;
   justify-content: center;
   align-items: center;
-
   padding: 8px;
   gap: 50px;
   text-align: center;
   vertical-align: middle;
-
   background-color: #14507e;
 }
 
@@ -49,9 +44,7 @@ main {
 
 footer {
   padding: 10px;
-
   text-align: center;
-
   background-color: #14507e;
 }
 
