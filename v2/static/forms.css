@@ -1,16 +1,5 @@
-/* Forms (login & register).
-   Simple card layout based on the reference image,
-   using the site's existing blue theme.
-   To change the look, edit the colours in this file.
-   Loaded only on the login and register pages (see their {% block styles %}). */
-
-/* Centre the card below the site header */
-body.auth {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
-
+/* Centre the card in the space between the site header and footer:
+   main grows to fill that gap, then centres the card in both axes */
 body.auth main {
   flex: 1;
   display: flex;

@@ -43,10 +43,6 @@ nav {
   color: white;
 }
 
-/* Sticky footer
-   main grows to fill the page so the footer stays at the bottom
-   even when the page has little content. */
-
 main {
   flex: 1;
 }
