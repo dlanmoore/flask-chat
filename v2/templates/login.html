@@ -1,42 +1,63 @@
 {% extends "base.html" %}
 
 {% block title%}Login | Flask Chat{% endblock %}
+{% block body_class %}auth{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='forms.css') }}">
+{% endblock %}
 
 {% block content %}
-<h2>Login</h2>
 
-<!-- Submit the form data to the current URL (action="") using the POST method -->
-<form method="post" action="">
-  <!-- Hide all hidden fields in the WTForms LoginForm (including the CSRF token) -->
-  {{ form.hidden_tag() }}
+<section class="form-card">
 
-  <p>
-    <!-- Renders the username label associated with the WTForms field -->
-    {{ form.username.label }}<br>
-    <!-- Renders the StringField from the WTForms LoginForm -->
-    {{ form.username(required=True) }}
+  <h2>Login</h2>
+
+  <!-- Submit the form data to the current URL (action="") using the POST method -->
+  <form method="post" action="">
+    <!-- Hide all hidden fields in the WTForms LoginForm (including the CSRF token) -->
+    {{ form.hidden_tag() }}
+
+    <div class="field">
+      <!-- User icon -->
+      <span class="field-icon" aria-hidden="true">
+        <img src="{{ url_for('static', filename='images/user.svg') }}" alt="" width="16" height="16">
+      </span>
+      <!-- Label is hidden visually (the placeholder shows instead) but kept for screen readers -->
+      {{ form.username.label(class="sr-only") }}
+      <!-- Renders the StringField from the WTForms LoginForm -->
+      {{ form.username(required=True) }}
+    </div>
+
+    <!-- Display all username related errors received from WTForms -->
+    {% for error in form.username.errors %}
+    <p class="error">{{ error }}</p>
+    {% endfor %}
+
+    <div class="field">
+      <!-- Lock icon -->
+      <span class="field-icon" aria-hidden="true">
+        <img src="{{ url_for('static', filename='images/lock.svg') }}" alt="" width="16" height="16">
+      </span>
+      <!-- Label is hidden visually (the placeholder shows instead) but kept for screen readers -->
+      {{ form.password.label(class="sr-only") }}
+      <!-- Renders the PasswordField from the WTForms LoginForm -->
+      {{ form.password(required=True) }}
+    </div>
+
+    <!-- Display all password related errors received from WTForms -->
+    {% for error in form.password.errors %}
+    <p class="error">{{ error }}</p>
+    {% endfor %}
+
+    <!-- Render the SubmitField from the WTForms LoginForm -->
+    {{ form.submit() }}
+  </form>
+
+  <p class="form-footer">
+    Not a member? <a href="{{ url_for('register') }}">Signup now</a>
   </p>
 
-  <!-- Display all username related errors received from WTForms -->
-  {% for error in form.username.errors %}
-  <p>{{ error }}</p>
-  {% endfor %}
+</section>
 
-  <p>
-    <!-- Renders the password label associated with the WTForms field -->
-    {{ form.password.label }}<br>
-    <!-- Renders the PasswordField from the WTForms LoginForm -->
-    {{ form.password(required=True) }}
-  </p>
-
-  <!-- Display all password related errors received from WTForms -->
-  {% for error in form.password.errors %}
-  <p>{{ error }}</p>
-  {% endfor %}
-
-  <!-- Render the SubmitField from the WTForms LoginForm -->
-  <p>{{ form.submit() }}</p>
-</form>
-
-<a href="{{ url_for('register') }}">Don't have an account? Register here!</a><br>
 {% endblock %}

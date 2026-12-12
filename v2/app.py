@@ -158,7 +158,7 @@ class LoginForm(FlaskForm):                                                     
         ],                                                                              # FILTERS (requires function input)
         filters=[lambda value: value.strip() if value else value],                      # Strip the whitespace of the input, if the input exists.
         render_kw={                                                                     # RENDER_KW (render keyword arguments): a dict of HTML attributes to be rendered when the form is
-            "placeholder": "Password",                                                  # Displays placeholder text for "password" variable
+            "placeholder": "Username",                                                  # Displays placeholder text for "username" variable
             "autocomplete": "username",                                                 # Attempts to autocomplete the input on the client-side using saved browser information
             "maxlength": MAX_USERNAME_LENGTH,                                           # Maxlength sets the maximum amount of characters to be accepted into the StringField (client-side)
         },                                                                              # 
