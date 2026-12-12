@@ -4,6 +4,10 @@
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
   background-color: #fffaff;
   font-family: "Kumbh Sans", sans-serif;
 }
@@ -37,4 +41,26 @@ nav {
   font-family: "Kumbh Sans", sans-serif;
   text-decoration: none;
   color: white;
+}
+
+/* Sticky footer
+   main grows to fill the page so the footer stays at the bottom
+   even when the page has little content. */
+
+main {
+  flex: 1;
+}
+
+footer {
+  padding: 10px;
+
+  text-align: center;
+
+  background-color: #14507e;
+}
+
+footer a {
+  font-size: 16px;
+  color: #ffffff;
+  text-decoration: none;
 }
