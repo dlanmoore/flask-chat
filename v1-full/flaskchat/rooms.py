@@ -1,7 +1,6 @@
 """Fixed chat rooms shared by routes, templates and socket handlers."""
 
-ROOM_IDS = tuple(range(1, 9))
-ROOM_NAMES = {room: f"Room {room}" for room in ROOM_IDS}
+
 
 
 def room_name(room):

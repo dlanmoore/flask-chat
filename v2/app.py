@@ -1,7 +1,7 @@
 import os
 from datetime import datetime, timezone
 from dotenv import load_dotenv
-from flask import Flask, flash, redirect, render_template, url_for
+from flask import Flask, abort, flash, redirect, render_template, url_for
 from flask_bcrypt import Bcrypt
 from flask_login import (
     LoginManager,
@@ -11,7 +11,8 @@ from flask_login import (
     login_user,
     logout_user,
 )
-from flask_socketio import SocketIO, emit
+from flask_socketio import SocketIO, emit, join_room, leave_room
+from flask_socketio import rooms as socket_rooms
 from flask_sqlalchemy import SQLAlchemy
 from flask_wtf import CSRFProtect, FlaskForm
 from sqlalchemy.exc import IntegrityError
@@ -60,6 +61,7 @@ MIN_USERNAME_LENGTH = 2
 MIN_PASSWORD_LENGTH = 8
 MAX_PASSWORD_LENGTH = 32
 MAX_MESSAGE_LENGTH = 2000
+ROOM_IDS = tuple(range(1, 9))
 
 """
 USER DATABASE SCHEMA
@@ -77,7 +79,7 @@ messages = Creates a relationship to the message model
 class User(db.Model, UserMixin):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(MAX_USERNAME_LENGTH), unique=True, nullable=False)
-    password = db.Column(db.String(MAX_PASSWORD_LENGTH), nullable=False)
+    password = db.Column(db.String(255), nullable=False)
     messages = db.relationship(
         "Message",
         backref="user",
@@ -90,6 +92,7 @@ MESSAGE DATABASE SCHEMA
 db.Model = Database Model for SQLAlchemy
 id = Creates an automatically incrementing primary key (int)
 user_id = Stores the users ID using a foreign key that belongs to the `user` table, cannot be NULL
+room = Stores the room ID where the message was sent, default is room 1, cannot be NULL
 content = Must not exceed MAX_MESSAGE_LENGTH and it cannot be NULL
 timestamp = "db.DateTime" Designed to store date and time values
             "nullable=False" Cannot be NULL
@@ -98,6 +101,7 @@ timestamp = "db.DateTime" Designed to store date and time values
 class Message(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
+    room = db.Column(db.Integer, nullable=False, default=1, server_default='1')
     content = db.Column(db.String(MAX_MESSAGE_LENGTH), nullable=False)
     timestamp = db.Column(
         db.DateTime,
@@ -167,15 +171,39 @@ class LoginForm(FlaskForm):                                                     
         "Password",                                                                     # Password is the label for the PasswordField that gets rendered by WTForms in the HTML
         validators=[                                                                    # Validators define rules that the input must satisfy
             InputRequired(),                                                            # 1. Cannot be empty
-            Length(min=MIN_USERNAME_LENGTH, max=MAX_PASSWORD_LENGTH),                   # 2. Must sit within defined character limits (server-side)
+            Length(min=MIN_PASSWORD_LENGTH, max=MAX_PASSWORD_LENGTH),                   # 2. Must sit within defined character limits (server-side)
         ],                                                                              #
         render_kw={                                                                     # RENDER_KW (render keyword arguments): a dict of HTML attributes to be rendered when the form is
             "placeholder": "Password",                                                  # Displays placeholder text for "password" varialbe
-            "autocomplete": "new-password",                                             # Tells the browser this field is for creating a NEW password, helping password managers offer password generation.
+            "autocomplete": "current-password",                                         # Tells the browser this field is for creating a NEW password, helping password managers offer password generation.
             "maxlength": MAX_PASSWORD_LENGTH,                                           # Maxlength sets the maximum amount of characters to be accepted into the PasswordField (client-side)
         },                                                                              #
     )                                                                                   #
     submit = SubmitField("Login")                                                       #  Creates a SubmitField button labelled "Register" to the submit form
+
+"""
+Return the Socket.IO channel name for a room number
+"""
+def room_channel(room):                                                                 # Format a number into a room number
+    return f"room-{room}"                                                               # Return the room number
+
+"""
+Returns a valid room number, or None when the value is invalid
+"""
+def parse_room(value):                                                                  # Validate and convert a room ID
+    try:                                                                                # TRY TO
+        room = int(value)                                                               # convert the value provided into a room code (cast conversion to int)
+    except (TypeError, ValueError):                                                     # BUT IF it is the wrong type, or the data is not valid for that operation
+        return None                                                                     # Terminate the function
+                                                                                        # IF SUCCESSFUL
+    return room if room in ROOM_IDS else None                                           # Return the room code (only if it is in the ROOM_IDS)
+
+"""
+Read and validate a room number from an event payload
+"""
+def _requested_room(data):                                                              # Function is an internal helper function (underscore prefix)
+    value = data.get("room") if isinstance(data, dict) else None                        # If the data provided is in a dict, get the value from the key "room", else return None
+    return parse_room(value)                                                            # Return the value from the key "room" to be parsed
 
 """
 LOGIN MANAGER USER LOADER FUNCTION
@@ -258,44 +286,84 @@ DASHBOARD PAGE ROUTE
 @app.route("/dashboard")                                                                # Decorator for the dashboard route
 @login_required                                                                         # Cannot access this function without being authenticated (unauthed users get sent to login as configured in Flask-Login)
 def dashboard():                                                                        #
-    return render_template("dashboard.html")                                            # Load the dashboard page
+    return render_template("dashboard.html", rooms=ROOM_IDS)                            # Load the dashboard page
+
+"""
+CHAT REDIRECT ROUTE
+"""
+@app.route("/chat")                                                                     #
+@login_required                                                                         # A user must be authenticated to access this route
+def chat():                                                                             #
+    return redirect(url_for("room", room=1))                                            # Redirect the user to the default room, room 1
 
 """
 CHAT PAGE ROUTE
 """
-@app.route("/chat")                                                                     # Decorator for the chat route
-@login_required                                                                         # Cannot access this function without being authenticated (unauthed users get sent to the login as configured in Flask-Login)
-def chat():                                                                             # 
-    messages = (                                                                        # Create a variable to hold the previous messages
-        Message.query                                                                   # Create a DB query to retrieve previous messages
-        .order_by(Message.timestamp.desc(), Message.id.desc())                          # Order the messages by their timestamps descending (with ID's descending as a tie breaker)
-        .limit(50)                                                                      # Only grab the 50 newest messages
-        .all()                                                                          # Execute the query and store the results inside of the messages variable
+@app.route('/chat/<int:room>')                                                          # chat/3 means send the user to room 3 
+@login_required                                                                         # A user must be authenticated to access this route
+def room(room):                                                                         #
+    if parse_room(room) is None:                                                        # If the room cannot be verified
+        abort(404)                                                                      # Return a 404
+                                                                                        #
+    messages = (                                                                        # Get the newest 50 messages
+        Message.query                                                                   # Query the DB for messages
+        .filter_by(room=room)                                                           # in your current room
+        .order_by(Message.timestamp.desc(), Message.id.desc())                          # ordered by timestamp descending (with id descending as a tie-breaker)
+        .limit(50)                                                                      # only collect the last 50
+        .all()                                                                          # and execute the query to get all results (return in a list)
     )                                                                                   #
-    messages.reverse()                                                                  # Reverse the messages, so the newest appear at the bottom of the page
-    return render_template("chat.html", messages=messages)                              # Load the chat page with the messages
+    messages.reverse()                                                                  # Reverse them so the newest appear at the bottom
+                                                                                        #
+    return render_template(                                                             # Now render the template for
+        'chat.html',                                                                    # chat.html and pass in
+        messages=messages,                                                              # the messages
+        room=room,                                                                      # the room
+        #rooms=ROOM_IDS,                                                                # and the room IDs
+    )                                                                                   # END
 
 """
 SOCKET IO CONNECTION
 """
 @socketio.on("connect")                                                                 # Listen for the INCOMING event "connect" (predefined event)
-def handle_connect():                                                                   # A function that executes when the event is recieved
+def handle_connect():                                                                   # A function that executes when the event is received
     return current_user.is_authenticated                                                # Return True if authenticated (allowing the socket connection), or False (rejecting it)
+
+"""
+SOCKET IO JOIN ROOM
+"""
+@socketio.on("join_room")                                                               # Listen for the INCOMING event "join_room" (custom event)
+def handle_join_room(data):                                                             # A function that executes when the event is received
+    if not current_user.is_authenticated:                                               # If the user is not authenticated,
+        return None                                                                     # Terminate the function
+                                                                                        #
+    room = _requested_room(data)                                                        # Else we can get the room the user requested to join
+    if room is None:                                                                    # And check if it exists
+        return None                                                                     # If not, terminate the function
+                                                                                        #
+    for other in ROOM_IDS:                                                              # Iterate through all other ROOM_IDS
+        if other != room:                                                               # If it is not the room you wanted to join
+            leave_room(room_channel(other))                                             # Leave the room (just in case you were still connected)
+                                                                                        #
+    join_room(room_channel(room))                                                       # Join the requested room
 
 """
 SOCKET IO SEND MESSAGE
 """
 @socketio.on("send_message")                                                            # Listen for the INCOMING event "send_message" (custom event)
-def handle_send_message(data):                                                          # A function that executes when the event is recieved
+def handle_send_message(data):                                                          # A function that executes when the event is received
     if not current_user.is_authenticated:                                               # If the user is not authenticated,
         return None                                                                     # Terminate the function
                                                                                         #
+    room = _requested_room(data)                                                        # Get the room
+    if room is None or room_channel(room) not in socket_rooms():                        # If not in a room or if the room is not valid
+        return None                                                                     # Terminate the function
+                                                                                        #
     content = (data.get("content") if isinstance(data, dict) else "") or ""             # Retrieve the value associated with the "content" key if data is a dictionary; otherwise use an empty string (also default to empty string if the value is falsy)
-    content = content.strip()                                                           # Strip the recieved content of trailing whitespace at either end
+    content = content.strip()                                                           # Strip the received content of trailing whitespace at either end
     if not content or len(content) > MAX_MESSAGE_LENGTH:                                # If there is no content, or the size of the content exceeds the MAX_MESSAGE_LENGTH,
         return None                                                                     # Terminate the function
                                                                                         #
-    message = Message(user_id=current_user.id, content=content)                         # Create a new message (using the Message class) using the users ID and the recieved content
+    message = Message(user_id=current_user.id, room=room, content=content)              # Create a new message (using the Message class) using the users ID, the room and the received content
     db.session.add(message)                                                             # Add the message to the database session (staging area)
     db.session.commit()                                                                 # Commit the DB's staging area
                                                                                         #
@@ -303,10 +371,11 @@ def handle_send_message(data):                                                  
         "message",                                                                      # Send the OUTGOING event called message
         {                                                                               #
             "username": current_user.username,                                          # The username is the current users username
-            "content": message.content,                                                 # The content is the content recieved earlier
+            "content": message.content,                                                 # The content is the content received earlier
             "timestamp": message.timestamp.strftime("%Y-%m-%d %H:%M"),                  # Converts the message's datetime value into a formatted string
+            "room": room,                                                               # Send the message to the correct room
         },                                                                              #
-        broadcast=True,                                                                 # Send the event out to all connected clients
+        to=room_channel(room),                                                          # Send the event out to all connected clients in the correct room
     )                                                                                   # END
 
 with app.app_context():                                                                 # Create an application context so Flask-SQLAlchemy can access the application

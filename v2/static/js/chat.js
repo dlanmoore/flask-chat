@@ -1,9 +1,15 @@
+const room = Number(document.querySelector(".chat-card").dataset.room);
+
 const socket = io();
 const messages = document.getElementById("messages");
 const form = document.getElementById("chat-form");
 const input = document.getElementById("message-input");
 
 messages.scrollTop = messages.scrollHeight;
+
+socket.on("connect", () => {
+  socket.emit("join_room", { room });
+});
 
 socket.on("message", (message) => {
   const item = document.createElement("li");
@@ -30,7 +36,7 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
-  socket.emit("send_message", { content });
+  socket.emit("send_message", { content, room });
   input.value = "";
   input.focus();
 });

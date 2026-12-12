@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Chat Page | Flask Chat{% endblock %}
+{% block title %}Room {{ room }} | Flask Chat{% endblock %}
 {% block body_class %}chat{% endblock %}
 {% block styles %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
@@ -12,9 +12,9 @@
 
 {% block content %}
 
-<section class="chat-card">
+<section class="chat-card" data-room="{{ room }}">
 
-  <h2>Chat</h2>
+  <h2>Room {{ room }}</h2>
 
   <ul id="messages">
     {% for message in messages %}

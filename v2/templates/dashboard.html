@@ -5,6 +5,11 @@
 {% block content %}
 
 <h1>Dashboard</h1>
-<a href="{{ url_for('chat') }}">Chat</a>
+
+<section id="chatroom-links">
+  {% for room in rooms %}
+  <a href="{{ url_for('room', room=room) }}">Room {{ room }}</a>
+  {% endfor %}
+</section>
 
 {% endblock %}
