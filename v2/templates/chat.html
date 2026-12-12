@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Chat Page | Flask Chat{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chat.js') }}" defer></script>
+{% endblock %}
+
+{% block content %}
+
+<ul id="messages">
+  {% for message in messages %}
+  <li>
+    <strong>{{ message.user.username }}</strong>
+    <small>{{ message.timestamp.strftime("%Y-%m-%d %H:%M) }}</small>
+    <p>{{message.content }}</p>
+  </li>
+  {% endfor %}
+</ul>
+
+<form id="chat-form" autocomplete="off">
+  <input
+    id="message-input"
+    name="content"
+    type="text"
+    maxlength="2000"
+    placeholder="Message"
+    required
+    >
+    <button type="submit">Send</button>
+</form>
+
+{% endblock %}
