@@ -1,5 +1,3 @@
-/* Base */
-
 * {
   margin: 0;
   padding: 0;
@@ -9,8 +7,6 @@ body {
   background-color: #fffaff;
   font-family: "Kumbh Sans", sans-serif;
 }
-
-/* Nav */
 
 nav {
   padding: 4px;
@@ -34,7 +30,7 @@ nav {
   text-align: center;
   vertical-align: middle;
 
-  background-color: #003554;
+  background-color: #14507e;
 }
 
 #links a {
