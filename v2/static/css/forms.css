@@ -1,5 +1,4 @@
-/* Centre the card in the space between the site header and footer:
-   main grows to fill that gap, then centres the card in both axes */
+
 body.auth main {
   flex: 1;
   display: flex;
@@ -32,7 +31,6 @@ body.auth main {
   padding: 20px;
 }
 
-/* Field row: coloured icon block + text input */
 .field {
   display: flex;
 }
@@ -41,9 +39,8 @@ body.auth main {
   display: flex;
   align-items: center;
   justify-content: center;
-
   width: 40px;
-
+  flex-shrink: 0;
   background-color: #1a659e;
   border-radius: 4px 0 0 4px;
   color: #ffffff;
@@ -53,11 +50,9 @@ body.auth main {
   flex: 1;
   min-width: 0;
   padding: 10px;
-
   border: 1px solid #dddddd;
   border-left: 0;
   border-radius: 0 4px 4px 0;
-
   font: inherit;
 }
 
@@ -66,23 +61,46 @@ body.auth main {
   outline-offset: -1px;
 }
 
-/* Submit button (WTForms renders it as <input type="submit">) */
-.form-card form input[type="submit"],
-.form-card form button {
-  padding: 10px;
+.password-wrapper {
+  position: relative;
+}
 
+.password-wrapper input {
+  padding-right: 40px;
+}
+
+.password-wrapper button {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.password-wrapper button img {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.form-card form input[type="submit"] {
+  padding: 10px;
   border: 0;
   border-radius: 4px;
   background-color: #1a659e;
-
   color: #ffffff;
   font: inherit;
   font-weight: bold;
   cursor: pointer;
 }
 
-.form-card form input[type="submit"]:hover,
-.form-card form button:hover {
+.form-card form input[type="submit"]:hover {
   background-color: #14507e;
 }
 
@@ -112,7 +130,6 @@ body.auth main {
   text-decoration: underline;
 }
 
-/* Visually hidden, but still read by screen readers */
 .sr-only {
   position: absolute;
   width: 1px;

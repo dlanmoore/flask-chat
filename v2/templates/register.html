@@ -1,10 +1,15 @@
+
 {% extends "base.html" %}
 
-{% block title%}Register | Flask Chat{% endblock %}
+{% block title %}Register | Flask Chat{% endblock %}
 {% block body_class %}auth{% endblock %}
 
 {% block styles %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/forms.css') }}">
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/togglePasswordView.js') }}" defer></script>
 {% endblock %}
 
 {% block content %}
@@ -13,47 +18,47 @@
 
   <h2>Register</h2>
 
-  <!-- Submit the form data to the current URL (action="") using the POST method -->
   <form method="post" action="">
-    <!-- Hide all hidden fields in the WTForms RegisterForm (including the CSRF token) -->
     {{ form.hidden_tag() }}
 
     <div class="field">
-      <!-- User icon -->
+
       <span class="field-icon" aria-hidden="true">
         <img src="{{ url_for('static', filename='images/user.svg') }}" alt="" width="16" height="16">
       </span>
-      <!-- Label is hidden visually (the placeholder shows instead) but kept for screen readers -->
+
       {{ form.username.label(class="sr-only") }}
-      <!-- Renders the StringField from the WTForms RegisterForm -->
+
       {{ form.username(required=True) }}
     </div>
 
-    <!-- Display all username related errors received from WTForms -->
     {% for error in form.username.errors %}
     <p class="error">{{ error }}</p>
     {% endfor %}
 
-    <div class="field">
-      <!-- Lock icon -->
+    <div class="field password-wrapper">
+
       <span class="field-icon" aria-hidden="true">
         <img src="{{ url_for('static', filename='images/lock.svg') }}" alt="" width="16" height="16">
       </span>
-      <!-- Label is hidden visually (the placeholder shows instead) but kept for screen readers -->
+
       {{ form.password.label(class="sr-only") }}
-      <!-- Renders the PasswordField from the WTForms RegisterForm -->
-      {{ form.password(required=True) }}
+
+      {{ form.password(required=True, id="password", autocomplete="new-password") }}
+
+      <button id="togglePassword" type="button" aria-controls="password" aria-pressed="false">
+        <img src="{{ url_for('static', filename='images/passwordHide.svg') }}" alt="">
+      </button>
     </div>
 
     <p class="hint">Password must be at least 8 characters.</p>
 
-    <!-- Display all password related errors received from WTForms -->
     {% for error in form.password.errors %}
     <p class="error">{{ error }}</p>
     {% endfor %}
 
-    <!-- Render the SubmitField from the WTForms RegisterForm -->
     {{ form.submit() }}
+
   </form>
 
   <p class="form-footer">
