@@ -21,6 +21,9 @@ Users have no way of resetting their passwords.
 - **13/12/2026**\
 Flashed errors do not work as intended when used in the login and register forms.
 
+- **13/12/2026**\
+Timestamp data is not accurate to timezones.
+
 ## Project Roadmap:
 - Implement a password reset system.
 - Introduce voice chat.
