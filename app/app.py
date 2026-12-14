@@ -1,7 +1,7 @@
 import os
 from datetime import datetime, timezone
 from dotenv import load_dotenv
-from flask import Flask, abort, flash, redirect, render_template, url_for
+from flask import Flask, abort, flash, redirect, render_template, url_for, request
 from flask_bcrypt import Bcrypt
 from flask_login import (
     LoginManager,
@@ -15,6 +15,8 @@ from flask_socketio import SocketIO, emit, join_room, leave_room
 from flask_socketio import rooms as socket_rooms
 from flask_sqlalchemy import SQLAlchemy
 from flask_wtf import CSRFProtect, FlaskForm
+# UPDATED FOR DEPLOYMENT: ADD RATE LIMITING
+from flask_limiter import Limiter
 from sqlalchemy.exc import IntegrityError
 from wtforms import PasswordField, StringField, SubmitField
 from wtforms.validators import InputRequired, Length, Regexp, ValidationError
@@ -30,6 +32,9 @@ if not SECRET_KEY:
 # Retrieve the full path from where the file is
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
+# UPDATED FOR DEPLOYMENT: STORE DATABASE IN DATA DIRECTORY
+DATABASE_PATH = os.environ.get("DATABASE_PATH", os.path.join(BASE_DIR, "database.db"))
+
 # Create a new Flask application and set the Flask configurations
 # SQLALCHEMY_DATABASE_URI: where SQLAlchemy stores and accesses the DB
 # SQLALCHEMY_TRACK_MODIFICATIONS: do not store any modifications in memory
@@ -39,12 +44,21 @@ BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 app = Flask(__name__)
 app.config.update(
     SECRET_KEY=SECRET_KEY,
-    SQLALCHEMY_DATABASE_URI=f"sqlite:///{os.path.join(BASE_DIR, 'database.db')}",
+    SQLALCHEMY_DATABASE_URI=f"sqlite:///{DATABASE_PATH}",
     SQLALCHEMY_TRACK_MODIFICATIONS=False,
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
     SESSION_COOKIE_SECURE=1
 )
+
+# UPDATE FOR DEPLOYMENT: ADD RATE LIMITING (PART 2)
+def get_rate_limit_key():
+    if request.remote_addr in {"127.0.0.1", "::1"}:
+        return request.headers.get("CF-Connecting-IP") or request.remote_addr
+    return request.remote_addr or "unknown"
+
+
+limiter = Limiter(key_func=get_rate_limit_key, app=app, storage_uri="memory://",)
 
 # Initialise all extensions and services Flask needs to use
 db = SQLAlchemy(app)                         # Database management
@@ -220,14 +234,13 @@ INDEX PAGE ROUTE
 """
 @app.route("/")                                                                         # Decorator for the index function
 def index():                                                                            #
-    if current_user.is_authenticated:                                                   # If the users session is logged in
-        return redirect(url_for('dashboard'))                                           # Send them straight to the dashboard
     return render_template("index.html")                                                # Send user to the index page
 
 """
 REGISTER PAGE ROUTE
 """
 @app.route("/register", methods=["GET", "POST"])                                        # Decorator for the register function
+@limiter.limit("3 per hour", methods=["POST"])                                          # Limits 3 registrations per hour per IP
 def register():                                                                         #
     if current_user.is_authenticated:                                                   # If the current user is logged in
         return redirect(url_for("dashboard"))                                           # Then redirect them to the dashboard page
@@ -255,6 +268,7 @@ def register():                                                                 
 LOGIN PAGE ROUTE
 """
 @app.route("/login", methods=["GET", "POST"])                                           # Decorator for the login function
+@limiter.limit("5 per minute", methods=["POST"])					# Limits 5 login attempts per minute per IP
 def login():                                                                            #
     if current_user.is_authenticated:                                                   # If the current user is logged in
         return redirect(url_for("dashboard"))                                           # Then redirect them to the dashboard page
