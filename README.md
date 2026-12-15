@@ -9,6 +9,29 @@ A real-time chat application built with Flask, featuring user authentication, mu
 - **Session Management:** Flask-Login manages user sessions and protects authenticated routes.
 - **Input Validation:** Forms and message submissions are validated to prevent invalid input.
 - **Cross-site Request Forgery Protection:** Flask-WTF provides protection against CSRF.
+  
+## Deployment Instructions:
+
+```bash
+# Clone repository
+git clone https://github.com/dlanmoore/flask-chat.git
+cd flask-chat
+
+# Create environment file
+nano .env
+
+# Build container image
+docker build -t flask-chat .
+
+# Run container
+docker run -d \
+  --name flask-chat \
+  --restart unless-stopped \
+  -p 8000:8000 \
+  --env-file .env \
+  flask-chat
+```
+
 
 ## TODO:
 
@@ -23,11 +46,6 @@ Logged-in users are now redirected to the dashboard when visiting the index page
 
 - **13/12/2026**\
 Flashed errors do not work as intended when used in the login and register forms.
-
-## Project Roadmap:
-- Implement a password reset system.
-- Introduce voice chat.
-- Improve message and room management.
 
 #
 
