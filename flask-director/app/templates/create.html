@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block styles %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/forms.css') }}">
+{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/copyURL.js') }}" defer></script>
+{% endblock %}
+
+{% block content %}
+
+  <section class="form-card">
+    <h2>Create a link</h2>
+
+    <form method="post" action="">
+      {{ form.hidden_tag() }}
+
+      <div class="field">
+        {{ form.destination_url.label(class="sr-only") }}
+        {{ form.destination_url(required=True) }}
+      </div>
+      {% for error in form.destination_url.errors %}
+        <p class="error">{{ error }}</p>
+      {% endfor %}
+
+      <div class="field">
+        {{ form.alias.label(class="sr-only") }}
+        {{ form.alias(required=True) }}
+      </div>
+      {% for error in form.alias.errors %}
+        <p class="error">{{ error }}</p>
+      {% endfor %}
+
+      <div class="field">
+          {{ form.expiry.label(class="sr-only") }}
+          {{ form.expiry(required=True) }}
+      </div>
+
+      {% if submitted %}
+        <button type="button" id="copy-url-button" data-full-visit-url="{{ full_visit_url }}">Copy URL</button>
+      {% else %}
+        {{ form.submit() }}
+      {% endif %}
+    </form>
+  </section>
+
+{% endblock %}

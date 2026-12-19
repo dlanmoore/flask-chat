@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block styles %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+{% endblock %}
+
+{% block content %}
+
+  <section id="main-content">
+    <p>
+      <strong>Flask Director</strong> makes sharing long URLs simple.
+    </p>
+    <p>
+      Create short, memorable links with custom aliases and share them instantly, completely free.
+    </p>
+  </section>
+
+{% endblock %}

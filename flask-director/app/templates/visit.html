@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block styles %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/forms.css') }}">
+{% endblock %}
+
+{% block content %}
+
+  <section class="form-card">
+    <h2>Visit a link</h2>
+
+    <form method="post" action="">
+      {{ form.hidden_tag() }}
+
+      <div class="field">
+        {{ form.alias.label(class="sr-only") }}
+        {{ form.alias(required=True) }}
+      </div>
+      {% for error in form.alias.errors %}
+        <p class="error">{{ error }}</p>
+      {% endfor %}
+
+      {{ form.submit() }}
+    </form>
+  </section>
+
+{% endblock %}
